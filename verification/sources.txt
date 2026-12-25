@@ -2,6 +2,8 @@ Scope: aggregate numeric transcription and table alignment, JATS Tables 1-3, sel
 This checks published values, not original analyses, actual effective n, correlation method choices, figure pixels or individual records.
 Pinned JATS SHA-256 verified b8063eb1a85768122e003912a99dcbe9c7fc9146d66ee8e3c948c5a369108048
 Pinned DOCX SHA-256 verified 06a39dbfeadc29183512fe52ba591a83bb21c06072a4ed45b3b34b2f022fc51a
+Numeric comparisons preserve printed decimal places, signs and inequalities.
+JATS Par62 distinct named scalp locations 30
 T1 group eta 0.31 versus prose 0.32
 T1 forward reported difference and interval -2.67[-3.767, -1.573]
 T1 backward reported difference and interval -0.86[-2.119, 0.402]
@@ -14,12 +16,15 @@ Supplement table 3 N1 Latency -1.033 51 0.307 -6.00 5.82 -17.68 5.67 0.29
 Supplement table 3 P2 Latency -0.304 51 0.762 -1.79 5.88 -13.60 10.02 0.08
 S4 Pz Target-Standard NH-CI difference, t, df, p, interval 2.00 1.83 49 .074 [-0.20, 4.21] Levene F, p 3.98 .052 pooled df from n 51
 S4 FCz Novel-Standard NH-CI difference, t, df, p, interval 7.41 4.84 50 <.001 [4.34, 10.49] Levene F, p 0.02 .878 pooled df from n 50
+Figure 5c uses r=0.4. The CSV follows Par33 r=0.400 for precision bounds.
 Correlation n_scenario and labels are interpretations. JATS uses rs for r400, r512 and r for the rest.
 erp.csv  12 rows, 132 populated fields, 0 blank fields verified. Excluded columns ['id']
 sites.csv  6 rows, 51 populated fields, 3 blank fields verified. Excluded columns ['id']
-groups.csv  10 rows, 60 populated fields, 0 blank fields verified. Excluded columns ['id', 'location', 'unit']
+groups.csv  10 rows, 70 populated fields, 0 blank fields verified. Excluded columns ['id', 'location']
 tests.csv  14 rows, 84 populated fields, 14 blank fields verified. Excluded columns ['id']
 correlations.csv  6 rows, 22 populated fields, 14 blank fields verified. Excluded columns ['id', 'method', 'n_scenario', 'pair', 'scope']
+extra.csv  99 rows, 198 populated fields, 0 blank fields verified. Excluded columns ['id']
+Three in-memory mutations rejected and restored: r precision, RT unit and NH sex count.
 S1 aggregate counts  n=25 F=9 M=16 Cochlear=18 MED-EL=6 Advanced Bionics=1
 Main methods counts  simultaneous=22 sequential=3
 S1 years, sample SD. Bounds allow half of each displayed unit, including trailing zeros as printed.

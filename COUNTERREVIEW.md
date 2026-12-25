@@ -1,6 +1,6 @@
 # Could other analyses explain the discrepancies?
 
-**The most favorable reading still leaves two separate questions.** The difference waves can give fairly strong evidence that the group gap is larger at FCz for novel stimuli than at Pz for targets. This depends on the overlap of the samples and how the responses covary. Even a successful comparison of those gaps would leave open whether the target response is close enough to count as preserved.
+**The most favorable reading still leaves two separate questions.** The difference waves can give fairly strong evidence that the group gap is larger at FCz for novel stimuli than at Pz for targets. This depends on sample membership, model and estimator. The [all-observation bound](ALL_OBSERVED.md) allows any within-group correlation. Even a successful comparison of those gaps would leave open whether the target response is close enough to count as preserved.
 
 ## Scope
 
@@ -22,7 +22,7 @@ Define each group gap as CI minus NH. Compare the FCz novel gap with the Pz targ
 
 Within-site covariance information alone need not narrow that range. For any two positive definite site covariance matrices, take the standardized focal measurements to have correlation ρ. Regress the remaining measurements in each block on its own focal measurement, with residuals independent between blocks. This construction preserves both blocks and allows any ρ in [−1,1]. It is a second-moment argument only. It does not reproduce the ranks, peak restrictions or missingness. In particular, the site-specific degrees of freedom suggest unequal sample sizes.
 
-**Difference waves.** Supplement Table 4 gives 27/25 for FCz and 28/25 for Pz. If these counts hold within the stated cohort, only one NH observation is absent at FCz. Let δ be the change in the NH Pz mean when restricted to the common 27, in µV. With s the full NH Pz sample SD, the common sample variance is
+**Difference waves on common cases.** Supplement Table 4 gives 27/25 for FCz and 28/25 for Pz. If these counts hold within the stated cohort, only one NH observation is absent at FCz. Let δ be the change in the NH Pz mean when restricted to the common 27, in µV. With s the full NH Pz sample SD, the common sample variance is
 
     s_common² = (27/26)(s² − 28δ²),     |δ| ≤ s/√28.
 
@@ -36,7 +36,11 @@ Thus the absolute Welch statistic exceeds 2.40 with at least 24 degrees of freed
 
 In fact, Pz t(49) is compatible with **27/24** if the two means differ by 2.003 and the SDs are 4.534 and 3.054. This gives t = 1.8262, p = .07392, d = .5123 and limits [−.201, 4.207], all matching after rounding. FCz at 27/25 also works with a difference of 7.412 and the printed SDs. These possibilities leave the membership of the common sample unresolved. Extracting peaks after waveform subtraction could explain why these means do not equal differences of separately measured peaks. The peak rule and actual counts are needed.
 
+**Using all observations.** For the same printed allocation, a normal model with fixed outcome-independent overlap gives an unadjusted two-sided p bound of .04847 without assuming a correlation sign. The common-case examples above concern a different statistic that can drop an observed Pz value. The [derivation](ALL_OBSERVED.md) and [count analysis](results/all_observed.csv) show why the test-compatible allocation of 27/24 at Pz gives no such guarantee. The [waveform comparison](WAVEFORMS.md) adds an independent reason to verify the arrays used for subtraction.
+
 ## Could several valid ANOVA outputs have been combined?
+
+An [independent R fit](analysis/extend.R) uses orthogonal residual coordinates and base R multivariate linear models. It recovers the proposed univariate and multivariate statistics for all three constructions below, including the pairwise features specified in the code. The covariance choices come from the same hypothetical models. Agreement establishes feasibility of selected features only.
 
 Yes for much of Table 2 and page 4. We tested this explanation by fitting hypothetical positive definite covariance matrices to the reported summaries, then checking the outputs directly. Assume an ordinary two-group design within each site, with the same children across the three stimuli, unweighted group means for the stimulus effect, sample SDs and pooled residual covariance S. Write a for the sum of the group mean vectors, d for their difference, h = 1/n + 1/m and k = n + m − 2. Let P subtract the mean across the three entries. Let C take novel minus standard and target minus standard. For x equal to a or d, respectively, the stimulus and interaction statistics are
 

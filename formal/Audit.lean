@@ -103,3 +103,63 @@ theorem tableTail (x : ℝ) (hx : 1.7355 ≤ x) (hu : x ≤ 1.737) :
   norm_num
 
 end Audit
+
+namespace Audit
+
+-- Bounds for the first question in the article, subtracting separately
+-- quantified peaks. The two SD sums include full last-place slack.
+theorem fczCounts (n m : ℝ)
+    (hn : (n = 22 ∧ m = 28) ∨ (n = 23 ∧ m = 27) ∨
+      (n = 24 ∧ m = 26) ∨ (n = 25 ∧ m = 25) ∨ (n = 25 ∧ m = 28)) :
+    6.54^2/n + 6.21^2/m < 3.322 := by
+  rcases hn with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> norm_num
+
+theorem fczSignal (d v n m : ℝ) (hd : d ≤ -4.70)
+    (hv : v ≤ 6.54^2/n + 6.21^2/m)
+    (hn : (n = 22 ∧ m = 28) ∨ (n = 23 ∧ m = 27) ∨
+      (n = 24 ∧ m = 26) ∨ (n = 25 ∧ m = 25) ∨ (n = 25 ∧ m = 28)) :
+    2.578^2 * v < d^2 := by
+  have h := hv.trans_lt (fczCounts n m hn)
+  nlinarith [sq_nonneg (d + 4.70)]
+
+-- Each term of the available-case variance estimate is a PSD quadratic form.
+theorem overlapPSD (x y n m k : ℝ) (hn : 0 < n) (hm : 0 < m)
+    (h : k^2 ≤ n*m) :
+    0 ≤ x^2/n + y^2/m - 2*k*x*y/(n*m) := by
+  have h1 := mul_nonneg (sub_nonneg.mpr h) (sq_nonneg y)
+  have h2 : 0 ≤ (m*x - k*y)^2 := sq_nonneg _
+  have h3 : 0 ≤ m*x^2 + n*y^2 - 2*k*x*y := by
+    apply nonneg_of_mul_nonneg_right _ hm
+    nlinarith
+  field_simp
+  nlinarith
+
+theorem waveSignal (d v s : ℝ) (hd : d ≤ -5.37)
+    (hs : s^2 ≤ 27/26 * 4.54^2)
+    (hv : v ≤ (5.48+3.06)^2/25 + 5.57^2/27 + s^2/28 + 2*5.57*s/28) :
+    2.078^2 * v < d^2 := by
+  have h1 : s ≤ 4.627 := by nlinarith [sq_nonneg (s - 4.627)]
+  have h2 : v < 6.672 := by linarith
+  nlinarith [sq_nonneg (d + 5.37)]
+
+-- Primitive polynomial of (1-u^2)^(df/2-1) at even df.
+-- The substitution into a Student integral and its monotonicity are external.
+def area20 (u : ℚ) : ℚ :=
+  u - 9*u^3/3 + 36*u^5/5 - 84*u^7/7 + 126*u^9/9 - 126*u^11/11
+  + 84*u^13/13 - 36*u^15/15 + 9*u^17/17 - 1*u^19/19
+
+theorem tail20 :
+    (0.4994 : ℚ)^2 * (20+2.578^2) < 2.578^2 ∧
+    0 < area20 1 ∧ 1 - area20 0.4994 / area20 1 < 0.018 := by
+  norm_num [area20]
+
+def area24 (u : ℚ) : ℚ :=
+  u - 11*u^3/3 + 55*u^5/5 - 165*u^7/7 + 330*u^9/9 - 462*u^11/11
+  + 462*u^13/13 - 330*u^15/15 + 165*u^17/17 - 55*u^19/19 + 11*u^21/21 - 1*u^23/23
+
+theorem tail24 :
+    (0.3904 : ℚ)^2 * (24+2.078^2) < 2.078^2 ∧
+    0 < area24 1 ∧ 1 - area24 0.3904 / area24 1 < 0.049 := by
+  norm_num [area24]
+
+end Audit

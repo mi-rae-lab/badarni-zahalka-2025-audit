@@ -30,9 +30,14 @@ def validate():
     assert [int(x['df2']) for x in read('tests')]==[51]*5+[47,48,47,49,50,49,47,47,49]
     assert [x['caption_FDR'] for x in read('correlations')]==['.016','.025','.0125','','','']
     assert [(x['text_p'],x['text_FDR']) for x in read('correlations') if x['id']=='r553']==[('.004','.001')]
-    assert next(x for x in read('groups') if x['id']=='RT')['unit']=='s'
+    assert [x['unit'] for x in read('groups')]==['score','score','years','estimate','s','components','percent','uV','uV','uV']
+    assert [r['r'] for r in read('correlations')]==['.553','.368','.400','.512','.06','.043']
 
 validate()
+extra_rows=read('extra')
+reported={r['id']:r['value'] for r in extra_rows}
+assert len(reported)==len(extra_rows)
+assert int(reported['cohort.included'])==25+28
 Path('results').mkdir(exist_ok=True)
 refs={}
 twos=[]
@@ -84,7 +89,9 @@ vs=2*(pooled['forward']+pooled['backward'])-vd
 for label,v in dict(interaction=fi,group=(a+b)**2/k/vs,task=(A[0]-B[0]+A[2]-B[2])**2/k/vd,
                     sumVar=vs,diffVar=vd,cov=(vs-vd)/4).items():refs['digit.'+label]=v
 cats=[]
-for key,u,v in [('sex',9,10),('language',7,10),('ses',14,12)]:
+for key in ('sex','language','ses'):
+    u,a,v,b=(int(reported[key+'.'+c]) for c in ('CI_first','CI_second','NH_first','NH_second'))
+    assert (u+a,v+b)==(25,28) and int(reported[key+'.df'])==1
     chi=53*(28*u-25*v)**2/(25*28*(u+v)*(53-u-v))
     p=stats.chi2.sf(chi,1)
     tbl=[[u,25-u],[v,28-v]]
@@ -92,13 +99,17 @@ for key,u,v in [('sex',9,10),('language',7,10),('ses',14,12)]:
     cats.append([key,chi,p,stats.chi2_contingency(tbl,correction=True).pvalue,stats.fisher_exact(tbl).pvalue])
 export('categorical','id Pearson_chisq Pearson_p Yates_p Fisher_two_sided',cats)
 ranks=[]
-for x in read('sites')+[dict(id='speech',U=9.5,p_U='<.001'),dict(id='accuracy',U=319.5,p_U='.569')]:
+behavior=[dict(id=key,U=reported[key+'.U'],p_U=reported[key+'.p']) for key in ('speech','accuracy')]
+for x in read('sites')+behavior:
     key,u=x['id'],float(x['U'])
     z=(350-u)/sqrt(3150)
     p,p1=[2*stats.norm.sf((350-u-i)/sqrt(3150)) for i in (0,.5)]
     if len(key)==2:
         refs[key+'.lat.u0'],refs[key+'.lat.u1']=p,p1
         assert abs(p-float(x['p_U']))<.0005
+    else:
+        assert abs((325+u)/25-float(reported[key+'.CI_rank']))<.005
+        assert abs((406+700-u)/28-float(reported[key+'.NH_rank']))<.005
     ranks.append([key,u,x['p_U'],p,p1,z/sqrt(53),z*z/(z*z+52),1-u/350,(325+u)/25,(406+700-u)/28])
 export('ranks','id U printed_p normal normal_cc abs_r z2_over_z2plus52 abs_rank_biserial mean_if_CI_lower NH_if_CI_lower',ranks)
 def rp(r,n):
@@ -125,21 +136,23 @@ def holm(ps):
     order=np.argsort(ps)
     return np.minimum(1,np.maximum.accumulate(np.array(ps)[order]*np.arange(len(ps),0,-1)))[np.argsort(order)]
 out=[]
+site_inputs={r['id']:r for r in read('sites')}
+focal=[float(site_inputs[key][field]) for field in ('p_text','p_U') for key in ('FN','PT')]
 for family,ids,ps in [
-    ('text',['FN','PT','FNlat','PTlat'],[.003,.163,.345,.075]),
+    ('text',['FN','PT','FNlat','PTlat'],focal),
     ('Welch',['FN','PT','FNlat','PTlat'],[next(r[9] for r in twos if r[0]==key) for key in ('FN.amp','PT.amp','FN.lat','PT.lat')]),
     ('sixU',[r[0] for r in ranks[:6]],[float(r[2]) for r in ranks[:6]])]:
     out.extend([family,key,p,ph] for key,p,ph in zip(ids,ps,holm(ps)))
 export('holm','family id p Holm',out)
 sensitivity=[]
-for x,y in [('FN.amp','PT.amp'),('FN.lat','PT.lat'),('FN.lat','PTextT.lat'),('dwaveF','dwaveP')]:
+for x,y in [('FN.amp','PT.amp'),('FN.lat','PT.lat'),('FN.lat','PTextT.lat')]:
     a,b,c,d,n,m=marg[x]
     e,f,g,h,nn,mm=marg[y]
     delta=a-c-e+g
     for rho in [-1,-.75,-.5,-.25,0,.25,.5,.6,.7,.75,.8,.9,1]:
-        # For unequal NH counts assume maximal overlap and common marginal variances.
-        vc=b*b/n+f*f/nn-2*rho*b*f/max(n,nn)
-        vh=d*d/m+h*h/mm-2*rho*d*h/max(m,mm)
+        assert (n,m)==(nn,mm)
+        vc=b*b/n+f*f/nn-2*rho*b*f/n
+        vh=d*d/m+h*h/mm-2*rho*d*h/m
         sensitivity.append([x,y,rho,delta,*interval(delta,vc,vh,n,m)])
 export('contrast','first second rho difference lower upper approx_p SE approx_df',sensitivity)
 export('python','key value',sorted(refs.items()))

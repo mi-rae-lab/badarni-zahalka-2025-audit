@@ -1,5 +1,11 @@
 # Reproduce the audit
 
+## Minimal replay
+
+From the repository root, run `python3 -BS verify.py --core` with CPython 3.12 or later. This mode requires only the standard library. It checks the inventory, frozen reading hashes, internal link targets and claim structure. It regenerates the rational interval, lattice and grid results, the [compact contrast checks](results/compact.csv), all [conditional rank bounds](results/friedman.csv) and the [rank example log](verification/rankmoments.txt). It independently checks the exact rank fractions. It skips package pins, R, figures, the rest of the numerical analysis, source comparisons and Lean. We tested 3.12 and 3.14 with site packages disabled.
+
+## Complete numerical replay
+
 Start in the repository root on Linux. The [environment](verification/environment.txt) used CPython 3.14.4, base R 4.5.2, Poppler 26.01.0 for source figures, and Lean 4.36.0. Put Rscript on PATH. No CRAN packages are used. A virtual environment outside the checkout keeps the file inventory exact.
 
 ```bash
@@ -11,7 +17,9 @@ python -m pip install -r requirements.txt
 python -B verify.py
 ```
 
-The quick verifier checks the manifest, file inventory, reading hashes, Python pins, claim references and local links. It regenerates results in a temporary directory from the input CSVs and analysis code. It requires byte identity for derived CSVs, both figures and two model logs. Six disposable mutations change a group, site, unit, denominator df, adjusted p labels and a digit mean. Each must fail and restored data must pass. The core replay requires no access to study records or network after setup. To regenerate in place in a development copy run `bash analysis/run.sh`. A manifest cannot authenticate itself. Check the commit identity separately.
+The numerical verifier checks the manifest, file inventory, reading hashes, Python pins, claim IDs, evidence paths, allowed verdicts and local links. It invokes each Python stage with the running interpreter. It regenerates **25 CSVs, two figures and four logs** in a temporary directory and requires byte identity. It runs [selected quantitative checks](analysis/decisions.py) against the regenerated data and the stored waveform log. External verification regenerates that log from the original graphics. The checks cover explicit conditions, not every prose statement or the validity of the scientific interpretation.
+
+Ten disposable input mutations change group, site, header unit, denominator df, adjusted p labels, digit mean, RT unit, correlation precision, sex count and speech U. Four further mutations replace a ledger verdict with “reproduced”. Each must fail and the restored controls must pass. All numerical replays are offline after setup. Developers can regenerate in place with `bash analysis/run.sh`. The separate maintainer option `--manifest` writes the inventory and runs no tests. A manifest cannot authenticate itself. Check the commit separately.
 
 ## Full proofs and optional external source verification
 
@@ -32,7 +40,7 @@ curl -fsSL "$base/41598_2025_24476_MOESM1_ESM.docx" -o "$W/supplement.docx"
 python -B verify.py --full --sources "$W"
 ```
 
-The external checks verify the pinned file bytes, reconcile JATS and Word tables, extract aggregate S1 diagnostics and replay graphical measurements. Poppler's pdfimages must be on PATH. Temporary panel JPEGs are deleted. No source file is tracked. Compare [source](verification/sources.txt), [panel](verification/figures.txt) and [visible mark](verification/visible.txt) logs. A changed archive hash requires a new version review.
+The external checks verify the pinned file bytes, reconcile JATS and Word tables, extract aggregate S1 diagnostics and replay graphical measurements. Poppler's pdfimages must be on PATH. Temporary panel JPEGs are deleted. No source file is tracked. Compare [source](verification/sources.txt), [panel](verification/figures.txt) [visible mark](verification/visible.txt) and [waveform](verification/waveforms.txt) logs. Three additional in-memory source challenges alter precision, a unit and an NH count. They test rejection and restoration against the source-derived fields. A changed archive hash requires a new version review.
 
 ## Release environment and limitations
 
@@ -40,8 +48,10 @@ We used separate local clones, a fresh environment installed from a prefilled wh
 
 During development a read-only cache prevented Lake from recording dependency hashes. A writable copy resolved this. Draft proofs required a noncomputable moment definition, an explicit infimum argument and correction of a false draft inequality. The prose FCz interaction pair is compatible under nearest rounding. The final theorem tests the distinct table F against the prose lambda. An initial untargeted rank search exhausted its draw limit. The final generator shifts one synthetic group to search efficiently for examples. Link checks caught unfinished document references during assembly. The intended false Lean theorem is rejected in the full test. See [proof scope](PROOF_STATUS.md).
 
-The independent R script transcribes the sources directly. Python reads separate CSVs. The 233 comparisons include intermediate quantities and inputs, with relative or absolute tolerance 10⁻⁷. The two programs share statistical premises. R does not independently reproduce the entire Python analysis, visual extraction or formal proofs. Nothing here reruns SPSS, reconstructs original children or processes raw EEG.
+The initial verifier's use of a bare Python command could select the wrong interpreter when launched by an absolute path. Its source parser could accept a loss of printed precision. Both failures were reproduced and fixed. We tested a direct interpreter launch without activating the environment and challenged .400 → .4, which changes the implied precision.
+
+The [first R script](analysis/check.R) transcribes the sources directly. Python reads separate CSVs. The first 233 comparisons include intermediate quantities and inputs, with relative or absolute tolerance 10⁻⁷. The [additional R checks](analysis/extend.R) compare 122 quantities for within-site bounds (32), the original diagonal scenarios (48), two wave allocations (6) and four-peak scenarios (36). The extended comparison uses relative tolerance 10⁻⁷ and absolute tolerance 10⁻¹². Most of the extra checks were implemented independently by a methods reviewer. The lead added the four-peak analysis to both languages using scalar expansion in Python and matrix projection in R. The two groups of comparisons reached maximum absolute discrepancies of 2.13 × 10⁻¹⁴ and 4.96 × 10⁻¹¹. The counts describe numerical cross-checks, including repeated values. Three additional R model fits check constructed covariance examples against specified targets. The two programs share statistical premises. R does not independently reproduce the entire Python analysis, visual extraction or formal proofs. Nothing here reruns SPSS, reconstructs original children or processes raw EEG.
 
 ## Recorded clean run
 
-The [clean transcript](verification/clean.txt) ends with the verified Git revision. It comes from a new clone with independent Git objects, no previous project build and separate Python and R installations as described above. The command was `python -B verify.py --full --sources "$W"`, followed by `git fsck --full`, a clean-tree check and `git rev-parse HEAD`. The transcript precedes its own inclusion. The final archive checksums identify the distribution revision separately.
+The [original transcript](verification/clean.txt) covers the 1.0 series. Each transcript ends with the verified Git revision. It comes from a new clone with independent Git objects, no previous project build and separate Python and R installations as described above. The command was `python -B verify.py --full --sources "$W"`, followed by `git fsck --full`, a clean-tree check and `git rev-parse HEAD`. The transcript precedes its own inclusion. The final archive checksums identify the distribution revision separately.

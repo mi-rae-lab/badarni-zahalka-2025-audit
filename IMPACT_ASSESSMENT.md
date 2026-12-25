@@ -2,8 +2,8 @@
 
 | Claim | Assessment | What would change it |
 |---|---|---|
-| Smaller FCz novelty response in this selected cohort | Retain. A large observed amplitude gap persists across a nominal mean analysis, plotted waveform and difference wave. Exact p labels conflict. | Peak export, standard subtraction and artifact-control sensitivity |
-| Selective automatic deficit | Plausible interpretation. A direct raw contrast is covariance-sensitive. Difference waves can support selectivity conditionally. | Matched-input controls, case overlap, paired covariance and a planned comparison |
+| Smaller FCz novelty response in this selected cohort | Retain. The separate novelty-minus-standard peak contrast is robust under the paired model. The [supplementary color question](WAVEFORMS.md) warrants a check on subtraction. Exact p labels conflict. | Peak export, standard subtraction and artifact-control sensitivity |
+| Selective automatic deficit | Plausible interpretation. A direct raw contrast is covariance-sensitive. The difference-wave bound is just below .05 under [one count model](ALL_OBSERVED.md). It loses that guarantee under alternative counts or a two-comparison adjustment. | Matched-input controls, case overlap, paired covariance and a planned comparison |
 | Intact controlled attention | Withhold. Target amplitude permits a substantial reduction. Pz latency changes sign between sources. | Corrected summaries, validated functional proxy and externally justified equivalence bounds |
 | Poorer speech and forward span | Retain the group findings. The repeated digit F affects the omnibus magnitude and probability. | Trial scores, scoring definitions and full mixed-model tables |
 | Preserved early processing or backward recall | Negative tests only. Early N1 identification and interval width matter. | Reliability and explicit smallest meaningful differences |

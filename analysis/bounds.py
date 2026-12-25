@@ -43,34 +43,47 @@ def pool(a,b,n=25,m=28):return ((n-1)*a.sq()+(m-1)*b.sq())/(n+m-2)
 def rep(a,b,n,m):return (a-b).sq()/(Q(1,n)+Q(1,m))
 rows=[]
 k=Q(53,700)
+reported={r['id']:r['value'] for r in data('extra')}
+tests={r['id']:r for r in data('tests')}
+span={name:tests[name]['F'] for name in ('interaction','task','forward','backward','group')}
+assoc=next(r for r in data('correlations') if r['id']=='r553')
+group_rows={r['id']:r for r in data('groups')}
+erp=data('erp')
+pz_target=next(r for r in erp if r['id']=='PT' and r['group']=='CI')
 for mode in ['nearest','truncate']:
+    assert Q(reported['interpolation.low'])<=Q(reported['interpolation.high'])<printed(reported['interpolation.mean']).l
     G={x['id']:list(map(printed,list(x.values())[3:7])) for x in data('groups')}
     x,y,z,w=G['forward']
     u,v,r,s=G['backward']
     F,B=x-z,u-r
     vf,vb=pool(y,w),pool(v,s)
-    vd=(F-B).sq()/(k*printed('10.66'))
+    vd=(F-B).sq()/(k*printed(span['interaction']))
     vs=2*(vf+vb)-vd
     group=(F+B).sq()/(k*vs)
-    save('digit_group',group,'23.88')
+    save('digit_group',group,span['group'])
     assert group.h<13 and group.l>10
-    save('digit_task',(x-u+z-r).sq()/(k*vd),'5.76')
-    save('digit_forward',F.sq()/(k*vf),'23.88')
-    save('digit_backward',B.sq()/(k*vb),'1.87')
-    save('digit_interaction_if_group_true',(F-B).sq()/(k*(2*(vf+vb)-(F+B).sq()/(k*printed('23.88')))),'10.66')
+    save('digit_task',(x-u+z-r).sq()/(k*vd),span['task'])
+    save('digit_forward',F.sq()/(k*vf),span['forward'])
+    save('digit_backward',B.sq()/(k*vb),span['backward'])
+    forced_vs=(F+B).sq()/(k*printed(span['group']))
+    save('digit_interaction_if_group_true',(F-B).sq()/(k*(2*(vf+vb)-forced_vs)),span['interaction'])
     save('digit_total_variance',vf+vb)
-    save('digit_variance_if_both_F',((F+B).sq()/(k*printed('23.88'))+vd)/2)
+    save('digit_variance_if_both_F',(forced_vs+vd)/2)
     x,y,z,w=G['age']
-    save('age_total',(25*x+28*z)/53,'9.56')
+    save('age_total',(25*x+28*z)/53,reported['age.total_mean'])
     save('age_total_var',(51*pool(y,w)+Q(700,53)*(x-z).sq())/52)
-    save('reported_total_var',printed('1.86').sq())
-    for name,t,m in [('age','1.24',28),('RT','1.913',28),('IQ','.93',28),('dwaveF','4.84',27),('dwaveP','1.83',28),('early','1.843',28),('ocular','.43',28),('trials','.70',28)]:
+    save('reported_total_var',printed(reported['age.total_sd']).sq())
+    for name in ('age','RT','IQ','dwaveF','dwaveP','early','ocular','trials'):
+        t='-1.843' if name=='early' else reported[name+'.t']  # Supplement Table 2s, pooled.
+        m=int(group_rows[name]['nNH'])
         x,y,z,w=G[name]
         st=rep(x,z,25,m)/pool(y,w,25,m)
         save(name+'_t2',st)
         save(name+'_printed_t2',printed(t).sq())
         if name=='dwaveP':assert st.disjoint(printed(t).sq())
-    for name,x,y,t in [('sex',9,10,'.26'),('language',7,10,'.32'),('ses',14,12,'.73')]:
+    for name in ('sex','language','ses'):
+        x,y=(int(reported[name+'.'+g+'_first']) for g in ('CI','NH'))
+        t=reported[name+'.chi']
         chi=Box(Q(53*(28*x-25*y)**2,700*(x+y)*(53-x-y)))
         save(name+'_chi',chi,t)
         assert chi.disjoint(printed(t))
@@ -81,7 +94,7 @@ for mode in ['nearest','truncate']:
         # monotonicity of u/(u+e) for positive u
         eta=Box(*[u/(u+e) for u in (d*h).ends()])
         save(a['id']+'_eta_if_same_test',eta,a['eta'])
-        if a['id']=='group':save('group_prose_eta',eta,'.32')
+        if a['id']=='group':save('group_prose_eta',eta,reported['digit.group_eta'])
         if a['lambda']:
             save(a['id']+'_lambda_if_rank_one_2',e/(2*d+e),a['lambda'])
         if a['id']=='interP':
@@ -91,12 +104,9 @@ for mode in ['nearest','truncate']:
             assert p2.disjoint(printed(a['p']).sq())
             save('interP_tail_squared',p2)
             save('interP_report_squared',printed(a['p']).sq())
-    for key,n,g,p in [('r553',25,'.553','.004'),('Fig1_slope',25,'.553','.016')]:
-        if key=='r553':
-            assert printed('.001').h<printed(p).l
-            save('BH_min_possible_from_raw',printed(p),'.001')
-        else:save(key,printed(g)*printed('4.46')/printed('1.91'))
-    erp=data('erp')
+    assert printed(assoc['text_FDR']).h<printed(assoc['text_p']).l
+    save('BH_min_possible_from_raw',printed(assoc['text_p']),assoc['text_FDR'])
+    save('Fig1_slope',printed(assoc['r'])*printed(pz_target['sd_uV'])/printed(group_rows['forward']['CI_sd']))
     for j,site in enumerate(data('sites')):
         c,h=erp[2*j:2*j+2]
         save(site['id']+'_NH_CI',printed(h['amp_uV'])-printed(c['amp_uV']),site['NH_minus_CI'])
@@ -127,7 +137,7 @@ assert all(len(t)==1 for t in a)
 vf=(v+x-Q(u*u,25)-Q(w*w,28))/51
 vb=(z+t-Q(y*y,25)-Q(s*s,28))/51
 f,b=Q(u,25)-Q(w,28),Q(y,25)-Q(s,28)
-cross=Q(u*y,25)+Q(w*s,28)+51*(vf+vb-(f-b)**2/(k*printed('10.66')))/2
+cross=Q(u*y,25)+Q(w*s,28)+51*(vf+vb-(f-b)**2/(k*printed(span['interaction'])))/2
 assert list(integers(cross))==[5594]
 cov=(5594-Q(u*y,25)-Q(w*s,28))/51
 vd=vf+vb-2*cov
@@ -142,11 +152,13 @@ values=[f*f/k/vf,b*b/k/vb,(f-b)**2/k/vd,(Q(u-y,25)+Q(w-s,28))**2/k/vd,(f+b)**2/k
 with open('results/lattice.csv','w') as file:
     out=csv.writer(file,lineterminator='\n')
     out.writerow(['hypothetical_integer_model','exact_F','F','reported_F','nearest_compatible'])
-    for name,val,target in zip(['forward','backward','interaction','task','group'],values,['23.88','1.87','10.66','5.76','23.88']):
+    for name,val in zip(['forward','backward','interaction','task','group'],values):
+        target=span[name]
         out.writerow([name,val,format(val,'.10f'),target,not printed(target).disjoint(Box(val))])
 print('Exact rational display checks and synthetic integer certificate passed.')
 
 # If one peak per child is selected at a sample on a zero-aligned 500 Hz grid.
+period_ms=Q(1000,int(reported['eeg.resampled_hz']))
 with open('results/grid.csv','w') as file:
     out=csv.writer(file,lineterminator='\n')
     out.writerow('rule id group version n compatible_n_within_two'.split())
@@ -154,13 +166,13 @@ with open('results/grid.csv','w') as file:
         for x in data('erp'):
             n=int(x['n'])
             for col in ['lat_ms','prose_ms']:
-                ns=[str(m) for m in range(n-2,n+1) if integers(printed(x[col])*m/2)]
+                ns=[str(m) for m in range(n-2,n+1) if integers(printed(x[col])*m/period_ms)]
                 out.writerow([mode,x['id'],x['group'],col,n,'|'.join(ns) or 'none'])
 
 # Additional tests that require the same n, unadjusted t and pooled sample SD.
 for mode in ['nearest','truncate']:
-    assert (printed('1.913').sq()*k).disjoint(printed('.54').sq())
-    assert not integers(28*printed('2.16'))
-    assert not (25*printed('2.12')).disjoint(Box(53))
-    assert not printed('.33').sq().disjoint(Box((115-Q(53**2,25))/24))
+    assert (printed(reported['RT.t']).sq()*k).disjoint(printed(reported['RT.d']).sq())
+    assert not integers(28*printed(group_rows['ocular']['NH_mean']))
+    assert not (25*printed(group_rows['ocular']['CI_mean'])).disjoint(Box(53))
+    assert not printed(group_rows['ocular']['CI_sd']).sq().disjoint(Box((115-Q(53**2,25))/24))
 print('RT pooled d and NH integer ocular-count exclusions passed for both policies.')

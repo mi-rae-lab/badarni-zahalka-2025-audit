@@ -1,0 +1,3 @@
+Hypothetical CI FCz configurations fit rank sums and moments on opposite sides of .05.
+15 untied, 10 completely tied, p = 3312081419/78364164096 0.0422652555184
+25 untied, 0 completely tied, p = 11539564425587989/74037208411275264 0.155861689996

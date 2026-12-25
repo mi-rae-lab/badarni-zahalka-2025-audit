@@ -5,6 +5,14 @@ import numpy as np
 import mpmath as mp
 import csv
 mp.mp.dps=60
+def inputs(name):
+    with open('data/'+name+'.csv') as f:
+        return {r['id']:r for r in csv.DictReader(f)}
+
+reported={k:r['value'] for k,r in inputs('extra').items()}
+groups=inputs('groups')
+correlations=inputs('correlations')
+
 def save(name,fields,rows):
     with open('results/'+name+'.csv','w') as f:
         w=csv.writer(f,lineterminator='\n')
@@ -17,12 +25,12 @@ ci=[0,3,7,6,9]
 nh=np.subtract(sizes,ci)
 u=stats.mannwhitneyu(np.repeat(range(5),ci),np.repeat(range(5),nh),
                      method='asymptotic',use_continuity=False)
-assert u.statistic==319.5 and round(u.pvalue,3)==.569
+assert u.statistic==float(reported['accuracy.U']) and round(u.pvalue,3)==float(reported['accuracy.p'])
 print('Hypothetical tied accuracy U %.1f, p %.10f'%u)
 
 # A synthetic rank vector with one cross-group tie and the published speech U.
 speech=np.r_[1:25,34.5,25:34,34.5,36:54]
-assert stats.mannwhitneyu(speech[:25],speech[25:]).statistic==9.5
+assert stats.mannwhitneyu(speech[:25],speech[25:]).statistic==float(reported['speech.U'])
 # Search deterministic permutations. Preserve only aggregate coefficients.
 def scenario(target,seed):
     rng=np.random.default_rng(seed)
@@ -42,7 +50,7 @@ def scenario(target,seed):
                 i=ok[0]
                 return target,seed,batch*1000+ix[i]+1,rp[ix[i]],l[i],h[i]
     raise ValueError('No synthetic rank example found')
-rows=[scenario(x,seed) for x,seed in [(.368,141),(.400,212)]]
+rows=[scenario(float(correlations[key]['r']),seed) for key,seed in [('r368',141),('r400',212)]]
 save('synthetic_ranks','target seed draw pooled_rho CI_rho NH_rho',rows)
 
 # High precision regularized beta checks for F and correlation tails.
@@ -71,12 +79,15 @@ print('Maximum relative tail error %.3g'%err)
 
 # Alternative n for the supplementary Pz pooled statistic and nominal df.
 rows=[]
+wave=groups['dwaveP']
+sd_c,sd_h=float(wave['CI_sd']),float(wave['NH_sd'])
+delta=float(wave['NH_mean'])-float(wave['CI_mean'])
 for c,h in [(25,28),(25,26),(24,27),(23,28)]:
-    v=((c-1)*3.05**2+(h-1)*4.53**2)/(c+h-2)
+    v=((c-1)*sd_c**2+(h-1)*sd_h**2)/(c+h-2)
     se=sqrt(v*(1/c+1/h))
-    t=2/se
+    t=delta/se
     half=se*stats.t.ppf(.975,c+h-2)
-    rows.append([c,h,c+h-2,t,2*stats.t.sf(t,c+h-2),2-half,2+half])
+    rows.append([c,h,c+h-2,t,2*stats.t.sf(t,c+h-2),delta-half,delta+half])
 save('s4_counts','nCI nNH pooled_df t p low high',rows)
 # Confidence-interval and p coherence under one unadjusted t comparison.
 rows=[]
@@ -89,13 +100,17 @@ for x in csv.DictReader(open('data/sites.csv')):
                  x['SE'],b/float(x['SE']) if x['SE'] else ''])
 save('pairwise','id assumed_df implied_SE implied_p text_p text_SE halfwidth_per_SE',rows)
 # Additional identities. Inputs have different precision, so test the display ranges too.
-def overall(a,b,c,d):
+def overall(name):
+    a,b,c,d=(float(groups[name][k]) for k in ('CI_mean','CI_sd','NH_mean','NH_sd'))
     return (25*a+28*c)/53,sqrt((24*b*b+27*d*d+25*28/53*(a-c)**2)/52)
-print('Weighted mean and sample SD for age %.8f %.8f'%overall(9.79,1.81,9.19,1.8))
-print('Weighted mean and sample SD for IQ %.8f %.8f'%overall(119,25.21,125,21.94))
-print('RT t reference p and absolute pooled d',2*stats.t.sf(1.913,51),1.913*sqrt(53/700))
+for name in ('age','IQ'):
+    print(('Weighted mean and sample SD for '+name+' %.8f %.8f')%overall(name))
+rt_t=float(reported['RT.t'])
+rt_df=int(reported['RT.df'])
+rt_gap=float(reported['RT.delta_ms'])/1000
+print('RT t reference p and absolute pooled d',2*stats.t.sf(rt_t,rt_df),abs(rt_t)*sqrt(53/700))
 print('Group F envelope p range',stats.f.sf(11.85,1,51),stats.f.sf(11.22,1,51))
-for key,tt,df,md,se in [('RT',1.913,51,.063,.033),('N1',-1.033,51,-6,5.82),('P2',-.304,51,-1.79,5.88),
+for key,tt,df,md,se in [('RT',rt_t,rt_df,rt_gap,float(reported['RT.SE'])),('N1',-1.033,51,-6,5.82),('P2',-.304,51,-1.79,5.88),
                          ('early pooled',-1.843,51,-.578,.314),('early Welch',-1.805,41.94,-.578,.320)]:
     half=stats.t.ppf(.975,df)*se
     print(key,'p from t, interval from printed mean gap and SE',

@@ -1,6 +1,6 @@
 # Do P3 responses distinguish automatic and controlled attention in children with cochlear implants?
 
-**Independent post-publication audit** · [Badarni-Zahalka et al. (2025), Scientific Reports 15, 37563](https://doi.org/10.1038/s41598-025-24476-9) · [57 claims](claims.csv) · [Reproduce](REPRODUCIBILITY.md)
+**Independent post-publication audit** · [Badarni-Zahalka et al. (2025), Scientific Reports 15, 37563](https://doi.org/10.1038/s41598-025-24476-9) · [67 claims](claims.csv) · [Critical reassessment](SECOND_REVIEW.md) · [Reproduce](REPRODUCIBILITY.md)
 
 ## Abstract
 
@@ -8,9 +8,9 @@
 
 **Methods.** Two independent AI readings, source and figure checks, Python and R reconstructions, covariance sensitivity analyses and Lean proofs examined published results from 25 children with cochlear implants (CI) and 28 normal-hearing peers (NH).
 
-**Results.** Novelty amplitude was lower at FCz. The Pz target amplitude interval allows a substantial reduction. The target latency difference changes sign between prose and table. The difference between amplitude gaps depends on unreported covariance. Difference waves give stronger conditional evidence for selectivity.
+**Results.** At FCz, the novel peak relative to standard was 4.74 µV smaller in the CI group. A conservative paired analysis gives p < .018 under explicit assumptions. Pz target amplitude allows a substantial reduction and its latency gap changes sign between sources. The direct comparison of responses depends on missing information about covariance and case inclusion.
 
-**Conclusion.** The novelty result stands. The report does not establish equivalence of controlled attention or a compensatory mechanism. Speech associations require separate checks within each group.
+**Conclusion.** The evidence supports a smaller FCz novelty response in this cohort. Preservation of controlled attention and a compensatory mechanism remain unproven. Speech associations require separate checks within each group.
 
 |Endpoint|CI minus NH|Published test|Assessment|
 |---|---:|---|---|
@@ -25,7 +25,11 @@ The bars show **sampling uncertainty conditional on each source**. The separatio
 
 ## Why the distinction matters
 
-A difference between two group effects needs its own test. We found no direct test of the FCz novel gap minus the Pz target gap. The estimated contrast is −2.293 µV. The same marginal summaries allow p = .223 at within-group correlation zero or p = .0093 at .8. The [review](REVIEW.md) shows the full sensitivity curve and explains why even the stronger [difference-wave case](COUNTERREVIEW.md) cannot establish equivalence.
+The first question on p. 2 concerns **novel relative to standard**. The [paired calculation](SECOND_REVIEW.md) compares separately measured peak amplitudes. It assumes that the summaries within each site describe the same children and that paired differences are normally distributed within independent groups. The FCz result survives every correlation and count allocation examined under these conditions.
+
+A difference between two group effects needs its own test. We found no direct test of the FCz novel gap minus the Pz target gap. The estimated contrast is −2.293 µV. The same marginal summaries allow p = .223 at within-group correlation zero or p = .0093 at .8. The [review](REVIEW.md) shows the sensitivity curve. Subtracting a separate standard peak at each site also leaves the comparison sensitive to covariance.
+
+**Difference waves give conditional support.** The [all-observation analysis](ALL_OBSERVED.md) gives a two-sided p upper bound of .04847 under the printed counts, normality and outcome-independent missingness. This is an exploratory calculation. The guarantee disappears with [alternative counts that fit the published test](COUNTERREVIEW.md) or adjustment for a second comparison. The [group colors in the supplement](WAVEFORMS.md) also merit verification.
 
 The Pz target 90% Welch interval spans −4.099 to +0.385 µV. Declaring equivalence would require an independently defensible margin. Figure 2c also places the target means near 3 µV, far from Table 2. The table remains a conditional source.
 
@@ -35,10 +39,11 @@ The speech-in-noise and forward-span disadvantages survive the checks. The digit
 
 |Start here|Contents|
 |---|---|
+|[Second review](SECOND_REVIEW.md) · [Waveform check](WAVEFORMS.md) · [Derivation](ALL_OBSERVED.md)|Limitations of the first audit, new tests and conclusions that changed|
 |[Plan](PROTOCOL.md) · [Eight precedents](PRECEDENTS.md) · [Sources](DATA.md)|Prior knowledge, pinned revisions, frozen extractions and adjudication|
 |[ERP](ERP_AUDIT.md) · [Figures](FIGURES.md) · [Scatterplots](VISIBLE.md)|All cells, EEG processing, figure calibration and measurement limits|
 |[Statistics](STATISTICAL_NOTES.md) · [Counterreview](COUNTERREVIEW.md) · [Impact](IMPACT_ASSESSMENT.md)|Test reconstruction, competing explanations and subsequent citation|
-|[Proofs](PROOF_STATUS.md) · [Verification](REPRODUCIBILITY.md) · [Clean run](verification/clean.txt) · [Release](RELEASE.md)|Formal scope, replay commands, checksums and AI contributions|
+|[Proofs](PROOF_STATUS.md) · [Verification](REPRODUCIBILITY.md) · [Original clean run](verification/clean.txt) · [Release](RELEASE.md)|Formal scope, replay commands, checksums and AI contributions|
 |[Inputs](data) · [Code](analysis) · [Results](results) · [Logs](verification) · [References](references.bib)|Aggregate evidence and reproducible computations|
 
 This AI-assisted audit has no independent human peer-review claim. It evaluates public reporting. No original EEG or complete paired study dataset was available. No inference about intent is made.

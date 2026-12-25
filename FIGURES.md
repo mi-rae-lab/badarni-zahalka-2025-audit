@@ -48,6 +48,10 @@ Red indicates NH and blue CI. Timings and voltages below are approximate local e
 
 The 4a novel peaks agree approximately with the caption. The 3a target trough and the 4a positive target difference occur at different times and on different scales of comparison. Figure 3 omits the standard trace, precluding direct subtraction. Component overlap prevents a reliable separate CI target peak in 4b. Scalp-map columns lack explicit time or condition keys. A peak of an averaged waveform need not equal the mean of individually selected peaks. Subtraction before peak selection also need not yield a difference of separately selected peaks.
 
+### Cross-check against the supplementary standard
+
+The [matched-time analysis](WAVEFORMS.md) tests a different question from the peak readings above. For visible pairs of one color, the novel–target separation is similar before and after standard subtraction. At FCz the implied standard is closer to the opposite supplementary color in the sparse readable columns. The only jointly readable base column is near 366 ms. Different inputs or plotting choices could break this comparison.
+
 ## Figure 5, p. 8
 
 **Panel a.** Black centers read about 67% for CI and 84% for NH. The caption gives rough values of 65% and 85%. **Panels b and c.** One upward fitted line spans both groups in each panel, about 0.15 and 0.16 µV per percentage point, respectively. The plotted r labels are .368 and .4. The caption calls .025 and .0125 FDR p values. Neither the slopes nor the visible separation establishes within-group relationships, a correlation type, or an adjustment procedure.

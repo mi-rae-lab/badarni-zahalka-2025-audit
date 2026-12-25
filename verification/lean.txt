@@ -1,3 +1,4 @@
+✔ [6370/6372] Built Audit (2.2s)
 Build completed successfully (6372 jobs).
 'Audit.meanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -10,3 +11,9 @@ Build completed successfully (6372 jobs).
 'Audit.wilksBox' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.groupBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.tableTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.fczCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.fczSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.overlapPSD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.waveSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.tail20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.tail24' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+Hypothetical eye-removal block averages | values 2, 2.5, 3
+An integer count per NH child would require an integer between 60.340 and 60.760.
+NH [23, 1, 4] | mean 2.160714 | SD 0.361416
+CI [22, 0, 3] | mean 2.120000 | SD 0.331662
+t(51) = 0.425514 | p = 0.672252 | d = 0.117085 | 95% interval [-0.151377, 0.232805]
+Existence example only. Blockwise scoring is unverified.
