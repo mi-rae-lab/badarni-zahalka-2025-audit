@@ -1,7 +1,7 @@
 # Independent aggregate replay for Badarni-Zahalka et al. (2025).
 # DOI 10.1038/s41598-025-24476-9. Base R and its stats/utils packages.
 # Source values manually transcribed by Reader A. No individual records.
-# Execute from the project root with Rscript path/to/check.R.
+# Execute from the project root with Rscript analysis/check.R.
 options(digits = 16)
 dir.create("results", showWarnings = FALSE, recursive = TRUE)
 

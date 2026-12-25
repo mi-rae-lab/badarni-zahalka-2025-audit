@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite this repository by its publishing account, title, version and commit. Cite the audited article separately."
+title: "Do P3 responses distinguish automatic and controlled attention in children with cochlear implants?"
+type: software
+authors:
+  - name: "mi-rae-lab"
+    website: "https://github.com/mi-rae-lab"
+version: "1.0.0"
+date-released: "2026-12-25"
+repository-code: "https://github.com/mi-rae-lab/badarni-zahalka-2025-audit"
+abstract: "An AI-assisted post-publication audit of aggregate ERP, speech and memory results in children with early bilateral cochlear implants. The repository separates reported tests from alternative reconstructions and formal checks."
+keywords:
+  - cochlear implants
+  - event-related potentials
+  - reproducibility
+  - Lean

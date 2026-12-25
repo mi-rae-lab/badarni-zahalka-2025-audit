@@ -102,3 +102,8 @@ for key,tt,df,md,se in [('RT',1.913,51,.063,.033),('N1',-1.033,51,-6,5.82),('P2'
           *[format(z,'.6g') for z in [2*stats.t.sf(abs(tt),df),md-half,md+half]])
 for key,tt,df in [('early',4.183,51),('dwaveF',.02,50),('dwaveP',3.98,51)]:
     print('Levene reference at stated counts',key,stats.f.sf(tt,1,df))
+# Exploratory Fisher-transform sensitivity for the two printed speech intervals.
+for n,r,l,h in [(50,.3679,.091,.592),(52,.3998,.134,.612)]:
+    lo,hi=np.tanh(np.arctanh(r)+np.array([-1,1])*stats.norm.ppf(.975)*sqrt(1.06/(n-3)))
+    assert abs(lo-l)<.0005 and abs(hi-h)<.0005
+    print('Hypothetical rank interval n=%d r=%.4f [%.8f, %.8f]'%(n,r,lo,hi))
