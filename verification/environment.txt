@@ -1,0 +1,8 @@
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+x86_64
+Python 3.14.4
+R version 4.5.2 (2025-10-31)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+pdfimages version 26.01.0
+git version 2.53.0

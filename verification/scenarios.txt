@@ -1,0 +1,14 @@
+Hypothetical tied accuracy U 319.5, p 0.5685012648
+Maximum relative tail error 5.43e-15
+Weighted mean and sample SD for age 9.47301887 1.81267502
+Weighted mean and sample SD for IQ 122.16981132 23.50341518
+RT t reference p and absolute pooled d 0.06137053395578437 0.5263854603397997
+Group F envelope p range 0.0011599576075904852 0.001528360880241556
+RT p from t, interval from printed mean gap and SE 0.0613705 -0.00325026 0.12925
+N1 p from t, interval from printed mean gap and SE 0.306478 -17.6841 5.68414
+P2 p from t, interval from printed mean gap and SE 0.762365 -13.5946 10.0146
+early pooled p from t, interval from printed mean gap and SE 0.0711444 -1.20838 0.0523813
+early Welch p from t, interval from printed mean gap and SE 0.0782575 -1.22381 0.0678135
+Levene reference at stated counts early 0.04600712219178706
+Levene reference at stated counts dwaveF 0.8881053521809358
+Levene reference at stated counts dwaveP 0.05140017476889246

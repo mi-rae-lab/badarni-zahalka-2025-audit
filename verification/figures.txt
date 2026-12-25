@@ -1,0 +1,70 @@
+Source PMC12569192.1.pdf | SHA-256 8d3166f56aa48e0418baf1f8b54a0df89abf70b6a92ce9937d044ce5c34b1a7a
+PDF pp. 3, 5, 6, 7 and 8. Figure readings are approximate. No individual data reported.
+1b | isolated blue components of area 100-165 pixels, red < 100
+  color threshold  80 | 39 isolated dot-sized regions
+  color threshold 100 | 39 isolated dot-sized regions
+  color threshold 120 | 39 isolated dot-sized regions
+These are visible isolated marks, not a count of participants.
+
+Black marker centers | group order CI, NH. Printed reference is Table 1, 2 or 3, or the approximate caption in 5a.
+panel measure     group   read      ref   delta   read range*
+*Sensitivity only: RGB thresholds and +/-2 px each on y centroid and common tick origin
+1a    digit score CI     9.06    9.080   -0.02  [8.93,9.19]
+1a    digit score NH    11.75   11.750   -0.00  [11.61,11.88]
+2a    standard    CI     2.61    2.610   +0.00  [2.38,2.86]
+2a    standard    NH     2.29    2.020   +0.27  [2.06,2.54]
+2a    target      CI     3.36    3.560   -0.20  [3.12,3.60]
+2a    target      NH     3.11    2.800   +0.31  [2.87,3.34]
+2a    novel       CI     6.21    6.400   -0.19  [5.97,6.44]
+2a    novel       NH    10.29   10.550   -0.26  [10.05,10.54]
+2b    standard    CI   463.73  464.320   -0.59  [460.61,466.82]
+2b    standard    NH   415.52  415.810   -0.29  [412.46,418.66]
+2b    target      CI   502.90  502.720   +0.18  [499.62,505.96]
+2b    target      NH   487.04  486.790   +0.25  [483.82,490.10]
+2b    novel       CI   501.60  501.800   -0.20  [498.54,504.67]
+2b    novel       NH   492.18  492.070   +0.11  [489.12,495.38]
+2c    standard    CI     2.61    2.594   +0.01  [2.35,2.87]
+2c    standard    NH     2.28    2.134   +0.14  [2.02,2.53]
+2c    target      CI     3.22    9.509   -6.29  [2.96,3.47]
+2c    target      NH     2.93   11.366   -8.44  [2.68,3.19]
+2c    novel       CI     6.37    8.861   -2.49  [6.11,6.63]
+2c    novel       NH    10.51    8.468   +2.04  [10.25,10.76]
+2d    standard    CI   422.34  422.720   -0.38  [419.23,425.48]
+2d    standard    NH   404.16  404.500   -0.34  [401.08,407.33]
+2d    target      CI   557.36  554.720   +2.64  [554.28,560.49]
+2d    target      NH   519.60  517.590   +2.01  [516.52,522.76]
+2d    novel       CI   534.55  532.160   +2.39  [531.46,537.73]
+2d    novel       NH   549.93  547.110   +2.82  [546.82,553.11]
+5a    speech %    CI    67.02   65.000   +2.02  [66.79,67.26]
+5a    speech %    NH    84.30   85.000   -0.70  [84.07,84.55]
+2a vs 2c maximum absolute difference across six plotted means (uV) = 0.218
+2b,2d latency panels: any group-colored ink above 660 ms in the six violin strips?
+  2b | any=True | strips with >20 colored pixels above 660 ms = 1/6
+  2d | any=True | strips with >20 colored pixels above 660 ms = 4/6
+
+Printed fit lines | slopes in uV per score unit or percentage point
+  1b | slope 0.534 | threshold range [0.534,0.534]
+  5b | slope 0.146 | threshold range [0.146,0.146]
+  5c | slope 0.158 | threshold range [0.158,0.158]
+  1b | conditional raw OLS slope if CI-only r=.553 and Table 1/2 SDs apply: 1.291
+
+Grand-average traces | approximate time/voltage of selected local excursions only
+  3a | green edges ~355 to 648 ms
+  3b | green edges ~355 to 648 ms
+  4a | green edges ~352 to 651 ms
+  4b | green edges ~354 to 659 ms
+panel group trace        center ms   uV    near-extreme span ms
+  3a  NH   novel          534     +7.8   [520,542]
+  3a  CI   novel          564     +2.9   [552,576]
+  3a  NH   target         456     -6.6   [447,464]
+  3a  CI   target         478     -1.9   [400,487]
+  3b  NH   target         529     +9.4   [515,552]
+  3b  CI   target         524     +6.4   [507,538]
+  4a  NH   novel-std      504    +12.3   [482,525]
+  4a  CI   novel-std      556     +5.1   [540,572]
+  4a  NH   target-std     523     +2.8   [498,535]
+  4a  CI   target-std     550     +2.7   [543,556]
+  4b  NH   target-std     548     +8.5   [523,561]
+4b CI colored band from 565 to 635 ms | pixel 10th-90th percentiles [4.9,5.5] uV
+4b CI target-standard and novel-standard overlap near the crest. No separate CI peak assigned.
+Timing spans reflect ink within 0.25 uV of a local extreme and three color thresholds, not statistical intervals.

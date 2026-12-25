@@ -1,0 +1,93 @@
+
+FCz model, NH 26, CI 24
+Minimum eigenvalues by group 2.49130906 1.81020303
+Group F and p 1.35612115 0.249966161
+Univariate F stimulus and interaction 77.4983502 13.5536482
+Uncorrected univariate p 9.22474974e-21 6.53727977e-06
+GG degrees of freedom 1.861042 89.3300161
+GG p 1.72566613e-19 1.21603405e-05
+Multivariate F 61.000712 11.2876637
+Wilks lambda 0.278104166 0.675526825
+NH minus CI 4.14436461 -0.76791186 -0.59535191
+Pooled SE 1.31963861 1.0371106 0.480390812
+Two-sided p 0.00288540461 0.462643399 0.221257193
+Printed 95% half-widths 2.739 1.631 1.087
+Model 95% half-widths 2.65331126 2.08525062 0.965890464
+Implied multipliers 2.07556825 1.57263844 2.26274103
+
+Pz model, NH 27, CI 25
+Minimum eigenvalues by group 2.47109934 1.4729483
+Group F and p 0.19021747 0.664613091
+Univariate F stimulus and interaction 71.9369479 1.73613039
+Uncorrected univariate p 4.38262387e-20 0.181469271
+GG degrees of freedom 1.65099478 82.5497391
+GG p 5.25050122e-17 0.187552904
+Multivariate F 127.769537 1.7542235
+Wilks lambda 0.160898894 0.933183189
+NH minus CI -0.39283456 1.85680351 -0.45926499
+Pooled SE 1.35915594 1.31113129 0.45273479
+Two-sided p 0.773754711 0.162921463 0.31526438
+Target max and standard min multipliers 1.98435115 1.98678414
+Printed 95% half-widths 2.695 2.5985 0.903
+Model 95% half-widths 2.72994505 2.63348469 0.909344589
+Implied multipliers 1.98284827 1.98187628 1.99454519
+
+Pz model, NH 27, CI 25
+Alternative CI target SD 4.035783
+Minimum eigenvalues by group 2.50262206 1.41188376
+Group F and p 0.19021747 0.664613091
+Univariate F stimulus and interaction 71.9369479 1.73613039
+Uncorrected univariate p 4.38262387e-20 0.181469271
+GG degrees of freedom 1.65099478 82.5497391
+GG p 5.25050122e-17 0.187552904
+Multivariate F 127.769537 1.7542235
+Wilks lambda 0.160898894 0.933183189
+NH minus CI -0.39283456 1.85680351 -0.45926499
+Pooled SE 1.35915594 1.31113129 0.45273479
+Two-sided p 0.773754711 0.162921463 0.31526438
+Target max and standard min multipliers 1.98435115 1.98678414
+Printed 95% half-widths 2.695 2.5985 0.903
+Model 95% half-widths 2.72994505 2.63348469 0.909344589
+Implied multipliers 1.98284827 1.98187628 1.99454519
+
+Pz bounds with all printed SDs retained
+Upper F at 27/25 69.0791296 1.67329507
+Upper F at 28/24 67.6654399 1.63905144
+
+Table 1 integer-score hypothesis
+Integer sums and sums of squares [(227, 2149), (329, 3979), (233, 2329), (285, 3009)]
+Sum of cross-products bounds 5593.99124 5594.08849
+Forward F and p 23.8794541 1.05906789e-05
+95% limits -3.76691441 -1.57308559
+Backward F and p 1.86983626 0.177490284
+95% limits -2.1190873 0.401944446
+Task F and p 5.75683051 0.0201167421
+Interaction F and p 10.6558997 0.00196279805
+Group F and p 11.554177 0.00131973723
+
+Common-case Welch tests with the nominal 28/25, means only
+Amplitude rho 0, |t| df p 1.23362579 50.6565098 0.223035758
+Amplitude rho 0.8, |t| df p 2.70198183 50.8142974 0.00934548455
+Table latency rho 0, |t| df p 1.13016204 47.9794442 0.264026216
+Table latency rho 0.8, |t| df p 2.43541796 49.5941359 0.0185136473
+Text latency rho 0, |t| df p 1.03205867 46.941259 0.307332903
+Text latency rho 0.8, |t| df p 2.22771376 48.7300297 0.0305494806
+
+Supplemental Table 4
+Witness 27/25 t d limits p 4.84043019 1.34348786 4.33635599 10.487644 1.28660678e-05
+Witness 27/24 t d limits p 1.82616077 0.512314438 -0.201175699 4.2071757 0.0739221103
+Common cases, rho 0.0 t df p 2.75585621 49.9572793 0.00814897717
+Common cases, rho -0.98 t df p 2.00333785 49.8316041 0.0505944271
+Nonnegative correlations, lower magnitude, upper SE, lower t 4.51202065 1.87552238 2.40574076
+
+Other competing explanations
+Alternative NH 12/16, chi-square and p 0.259591837 0.610400707
+Interpolation hypothesis, mean and SD 1.30188679 0.889790504
+If 13 total across 53, maximum SD bound 0.829867005
+r 0.553 raw and BH rank 1 without later reduction 0.00414256317 0.0165702527
+r 0.5534 raw and BH rank 1 without later reduction 0.00410988775 0.016439551
+Speech FCz, maximum t-reference raw p and twice this 0.00875124613 0.0175024923
+Hypothetical 12-test BH raw and adjusted values 0.00300152137 0.00855580074 0.0125 0.025
+OLS slope lower bounds, CI and pooled 1.279375 1.11807005
+
+All aggregate countermodel checks passed.

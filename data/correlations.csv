@@ -1,0 +1,7 @@
+id,pair,scope,n_scenario,method,r,text_p,text_FDR,caption_FDR,lo,hi
+r553,forward vs Pz target amplitude,CI,25,Pearson,.553,.004,.001,.016,,
+r368,speech vs FCz novel amplitude,pooled,53,Spearman per methods,.368,.025,,.025,.091,.592
+r400,speech vs Pz target amplitude,pooled,53,Spearman,.400,.0125,,.0125,.134,.612
+r512,forward vs speech,CI tentative,25,Spearman,.512,.009,,,.147,.757
+r060,RT vs Pz target latency,pooled,53,Pearson,.06,.671,,,,
+r043,RT vs Pz target latency,CI,25,Pearson,.043,.839,,,,

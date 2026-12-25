@@ -1,0 +1,34 @@
+Geometric checks on isolated printed marks only | PMC12569192.1.pdf
+SHA-256 8d3166f56aa48e0418baf1f8b54a0df89abf70b6a92ce9937d044ce5c34b1a7a
+5b and 5c: blue=CI and red=NH. 1b: blue marks only, population unspecified.
+Each panel stands alone. No linking, significance tests or inferential intervals.
+Primary: threshold 100, central (1b oval), Spearman x ties within 2 pixels.
+Mask grid: thresholds 80/100/120 with strict, central, broad filters (1b oval only).
+5b blue   | primary marks=22  Pearson=-0.060  Spearman=+0.013
+          | mask grid marks=21-22  Pearson=[-0.070,-0.060]  Spearman=[+0.013,+0.020]
+          | ungrouped x ranks, mask grid Spearman=[-0.008,+0.027]
+          | remove one primary mark  Pearson=[-0.180,+0.070]  Spearman=[-0.115,+0.096]
+5b red    | primary marks=26  Pearson=+0.041  Spearman=+0.025
+          | mask grid marks=24-26  Pearson=[+0.032,+0.042]  Spearman=[+0.012,+0.025]
+          | ungrouped x ranks, mask grid Spearman=[+0.009,+0.029]
+          | remove one primary mark  Pearson=[-0.037,+0.099]  Spearman=[-0.069,+0.088]
+5b pooled | primary marks=48  Pearson=+0.297  Spearman=+0.326
+          | mask grid marks=45-48  Pearson=[+0.290,+0.297]  Spearman=[+0.326,+0.336]
+          | ungrouped x ranks, mask grid Spearman=[+0.318,+0.333]
+          | remove one primary mark  Pearson=[+0.237,+0.395]  Spearman=[+0.284,+0.389]
+5c blue   | primary marks=25  Pearson=+0.392  Spearman=+0.327
+          | mask grid marks=22-25  Pearson=[+0.390,+0.393]  Spearman=[+0.327,+0.336]
+          | ungrouped x ranks, mask grid Spearman=[+0.315,+0.345]
+          | remove one primary mark  Pearson=[+0.310,+0.452]  Spearman=[+0.241,+0.391]
+5c red    | primary marks=23  Pearson=+0.390  Spearman=+0.438
+          | mask grid marks=21-24  Pearson=[+0.388,+0.434]  Spearman=[+0.427,+0.486]
+          | ungrouped x ranks, mask grid Spearman=[+0.405,+0.483]
+          | remove one primary mark  Pearson=[+0.308,+0.505]  Spearman=[+0.364,+0.546]
+5c pooled | primary marks=48  Pearson=+0.353  Spearman=+0.360
+          | mask grid marks=43-49  Pearson=[+0.314,+0.354]  Spearman=[+0.322,+0.369]
+          | ungrouped x ranks, mask grid Spearman=[+0.312,+0.374]
+          | remove one primary mark  Pearson=[+0.314,+0.412]  Spearman=[+0.319,+0.423]
+1b blue   | primary marks=39  Pearson=+0.225  Spearman=+0.277
+          | mask grid marks=39-39  Pearson=[+0.224,+0.225]  Spearman=[+0.274,+0.277]
+          | ungrouped x ranks, mask grid Spearman=[+0.244,+0.283]
+          | remove one primary mark  Pearson=[+0.185,+0.301]  Spearman=[+0.239,+0.362]

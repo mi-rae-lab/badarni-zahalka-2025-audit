@@ -14,3 +14,7 @@ Target [Badarni-Zahalka et al. (2025)](https://doi.org/10.1038/s41598-025-24476-
 ## Amendments
 
 Append dated implementation choices or deviations here. Preserve this first commit.
+
+### 25 December 2026 · Additions after the two readings
+
+The reading freeze precedes adjudication of the leads. One reader included descriptive checks of the supplement in the first pass. Methods review and source acquisition overlapped with reading. We added exploratory checks of score discreteness, the sampling grid, printed marks within each panel, omitted cases in difference waves, tie patterns, synthetic rank examples, covariance witnesses, alternative BH families, and the supplement's clinical aggregates. None is a new confirmatory test. For Holm we used the four nominal prose probabilities as one illustration and the four Welch tests as another. We also checked six latency tests separately. For clarity, an overlap in a conservative enclosure is recorded as open. Only a concrete witness or an actual identity warrants a positive compatibility claim. Precision follows each printed field, except where an explicitly wider envelope covers both policies.

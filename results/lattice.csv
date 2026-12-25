@@ -1,0 +1,6 @@
+hypothetical_integer_model,exact_F,F,reported_F,nearest_compatible
+forward,8483391/355259,23.8794541447,23.88,True
+backward,6140417/3283933,1.8698362604,1.87,True
+interaction,10249878/961897,10.6558997481,10.66,True
+task,5537478/961897,5.7568305130,5.76,True
+group,3111459/269293,11.5541770488,23.88,False
