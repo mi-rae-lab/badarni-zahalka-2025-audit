@@ -1,0 +1,37 @@
+Inventory, frozen readings, links and 72 claims passed.
+XLSX. 15 tabs, 324 source fields, 1320 formulas and 153 Python/R comparisons passed.
+LibreOffice recalculated all formulas from empty caches. Baseline and six changed copies passed.
+Registry: 18 manually transcribed fields. No automatic check against registry files.
+Article: Ledger only. No XML supplied.
+Registration follows study completion by 464 days and article receipt by 15 days.
+Matching group counts and ethics reference tokens. Approval dates differ and precede first enrolment.
+Three ledger mutations rejected. Chronology does not date the original analysis plan.
+233 reference values written to results/r.csv
+122 additional R checks and three alternative site models passed.
+233 Python/R quantities agree. Maximum absolute error 2.13e-14
+Exact rational display checks and synthetic integer certificate passed.
+RT pooled d and NH integer ocular-count exclusions passed for both policies.
+Rational recurrence checked the two within-site contrasts and printed wave counts.
+Additional Python/R keys 122 maximum absolute discrepancy 4.96e-11
+Conditional rank enumeration and all tie configurations through five blocks checked.
+Directed generating functions verified all Friedman rows, counts, exact tails and witnesses.
+Both synthetic rank examples also admit the four Table 2 marginal moments.
+results 25 regenerated files match byte for byte.
+figures 2 regenerated files match byte for byte.
+verification 4 regenerated files match byte for byte.
+Eight audit plates and chart tables rendered.
+All 33 chart tables and graphics match byte for byte.
+Plate E. Base R covariance matrix check passed at all 6561 correlation pairs.
+Gap, SE, fractional Welch df and two-sided p agree within 1e-10 relative error.
+All decisions agree at .05. The grid is a sensitivity analysis with no probability weights.
+Selected quantitative premises passed. Four incorrect verdict changes rejected.
+Ten data mutations rejected. Restored control passed.
+External evidence log reproduced: sources
+External evidence log reproduced: figures
+External evidence log reproduced: visible
+External evidence log reproduced: waveforms
+External evidence log reproduced: registry
+Lean built. All 17 axiom reports match. Negative control rejected.
+Inventory, frozen readings, links and 72 claims passed.
+All requested checks passed.
+644b24de228369b48dfb692d0a30dd746d8fcb17

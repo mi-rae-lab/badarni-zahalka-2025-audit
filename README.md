@@ -52,7 +52,7 @@ The [likely matching registration](REGISTRATION.md) describes the main outcomes.
 |[Plan](PROTOCOL.md) · [Eight precedents](PRECEDENTS.md) · [Sources](DATA.md)|Prior knowledge, pinned revisions, frozen extractions and adjudication|
 |[ERP](ERP_AUDIT.md) · [Figures](FIGURES.md) · [Scatterplots](VISIBLE.md)|All cells, EEG processing, figure calibration and measurement limits|
 |[Statistics](STATISTICAL_NOTES.md) · [Counterreview](COUNTERREVIEW.md) · [Impact](IMPACT_ASSESSMENT.md)|Test reconstruction, competing explanations and subsequent citation|
-|[Proofs](PROOF_STATUS.md) · [Verification](REPRODUCIBILITY.md) · [Clean run](verification/review-clean.txt) · [Release](RELEASE.md)|Formal scope, replay commands, checksums and AI contributions|
+|[Proofs](PROOF_STATUS.md) · [Verification](REPRODUCIBILITY.md) · [Clean run](verification/extension-clean.txt) · [Release](RELEASE.md)|Formal scope, replay commands, checksums and AI contributions|
 |[Inputs](data) · [Code](analysis) · [Results](results) · [Logs](verification) · [References](references.bib)|Aggregate evidence and reproducible computations|
 
 This AI-assisted audit has no independent human peer-review claim. It evaluates public reporting. No original EEG or complete paired study dataset was available. No inference about intent is made.
