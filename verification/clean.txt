@@ -1,0 +1,16 @@
+Inventory, first readings, dependency pins, links and 57 claims passed.
+233 reference values written to results/r.csv
+233 Python/R quantities agree. Maximum absolute error 2.13e-14
+Exact rational display checks and synthetic integer certificate passed.
+RT pooled d and NH integer ocular-count exclusions passed for both policies.
+results 18 regenerated files match byte for byte.
+figures 2 regenerated files match byte for byte.
+verification 2 regenerated files match byte for byte.
+Six mutations rejected. Restored control passed.
+External evidence log reproduced: sources
+External evidence log reproduced: figures
+External evidence log reproduced: visible
+Lean built. All 11 axiom reports match. Negative control rejected.
+Inventory, first readings, dependency pins, links and 57 claims passed.
+All requested checks passed.
+39de7735c1d609766534ffcaf47370e5ca540977
