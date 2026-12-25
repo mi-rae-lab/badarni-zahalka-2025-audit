@@ -1,0 +1,7 @@
+stimulus,Pz_group,FCz_group,Pz_text_mean_ms,FCz_text_mean_ms,Pz_text_SD_ms,FCz_text_SD_ms,Pz_table_mean_ms,Pz_table_SD_ms
+Novel,CI,NH,492.07,492.07,48.19,48.19,532.16,83.97
+Novel,NH,CI,501.80,501.80,67.27,67.27,547.11,88.8
+Target,CI,NH,486.79,486.79,70.82,70.82,554.72,65.04
+Target,NH,CI,502.72,502.72,65.58,65.58,517.59,65.80
+Standard,CI,NH,415.81,415.81,63.68,63.68,422.72,42.66
+Standard,NH,CI,464.32,464.32,79.58,79.58,404.50,26.07

@@ -1,0 +1,5 @@
+label,r,p,low,high,unrounded_r,assumed_n,example_raw,example_adjusted
+Raw p in text,.553,.004,0.0035,0.0050,,,,
+Adjusted p in text,.553,.001,0.0005,0.0020,,,,
+Adjusted p in caption,.553,.016,0.0155,0.0170,,,,
+Hypothetical Pearson and four-test example,.553,,,,0.5534,25,0.00410988774635,0.0164395509854

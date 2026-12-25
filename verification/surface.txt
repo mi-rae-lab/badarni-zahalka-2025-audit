@@ -1,0 +1,3 @@
+Plate E. Base R covariance matrix check passed at all 6561 correlation pairs.
+Gap, SE, fractional Welch df and two-sided p agree within 1e-10 relative error.
+All decisions agree at .05. The grid is a sensitivity analysis with no probability weights.

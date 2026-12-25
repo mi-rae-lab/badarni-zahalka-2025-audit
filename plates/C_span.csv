@@ -1,0 +1,11 @@
+rule,quantity,lower,upper,compared_with,status
+nearest,digit_group,11.29698553,11.84635729,23.88,excluded
+truncate,digit_group,11.22907303,11.77362355,23.88,excluded
+nearest,digit_interaction_if_group_true,3.66104408,3.93859016,10.66,excluded
+truncate,digit_interaction_if_group_true,3.63379512,3.90854969,10.66,excluded
+nearest,digit_forward,23.59004919,24.18841752,23.88,open
+truncate,digit_forward,23.47204422,24.06681176,23.88,open
+nearest,digit_task,5.46001537,6.06627837,5.76,open
+truncate,digit_task,5.46257756,6.06912238,5.76,open
+nearest,digit_backward,1.82653244,1.93022411,1.87,open
+truncate,digit_backward,1.81862686,1.92183397,1.87,open
