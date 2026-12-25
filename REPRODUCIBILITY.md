@@ -2,7 +2,7 @@
 
 ## Minimal replay
 
-From the repository root, run `python3 -BS verify.py --core` with CPython 3.12 or later. This mode requires only the standard library. It checks the inventory, frozen reading hashes, internal link targets and claim structure. It regenerates the rational interval, lattice and grid results, the [compact contrast checks](results/compact.csv), all [conditional rank bounds](results/friedman.csv) and the [rank example log](verification/rankmoments.txt). It independently checks the exact rank fractions. It skips package pins, R, figures, the rest of the numerical analysis, source comparisons and Lean. We tested 3.12 and 3.14 with site packages disabled.
+From the repository root, run `python3 -BS verify.py --core` with CPython 3.12 or later. This mode requires only the standard library. It checks the inventory, frozen reading hashes, internal link targets and claim structure. It regenerates the rational interval, lattice and grid results, the [compact contrast checks](results/compact.csv), all [conditional rank bounds](results/friedman.csv) and the [rank example log](verification/rankmoments.txt). It independently checks the exact rank fractions, tests the registry ledger and reads the distributed workbook directly as XML. The workbook check compares source fields, references and saved formula results. Recalculation uses a separate option. It skips package pins, R, figures, the rest of the numerical analysis, source comparisons and Lean. We tested 3.12 and 3.14 with site packages disabled.
 
 ## Complete numerical replay
 
@@ -17,9 +17,17 @@ python -m pip install -r requirements.txt
 python -B verify.py
 ```
 
-The numerical verifier checks the manifest, file inventory, reading hashes, Python pins, claim IDs, evidence paths, allowed verdicts and local links. It invokes each Python stage with the running interpreter. It regenerates **25 CSVs, two figures and four logs** in a temporary directory and requires byte identity. It runs [selected quantitative checks](analysis/decisions.py) against the regenerated data and the stored waveform log. External verification regenerates that log from the original graphics. The checks cover explicit conditions, not every prose statement or the validity of the scientific interpretation.
+The numerical verifier checks the manifest, file inventory, reading hashes, Python pins, claim IDs, evidence paths, allowed verdicts and local links. It invokes each Python stage with the running interpreter. It regenerates **25 CSVs, two figures and four logs** in a temporary directory and requires byte identity. It also rebuilds [33 figure files](PLATES.md) from the regenerated results, aggregate tables and stored waveform log. All must match byte for byte. A [separate matrix calculation](analysis/verify_surface.R) in base R verifies the gap, standard error, degrees of freedom and two-sided probability at every point on the 81 × 81 covariance grid with relative tolerance 10⁻¹⁰. Every classification at .05 must agree. These scenarios carry no probability weights. It runs [selected quantitative checks](analysis/decisions.py) against the regenerated data and the stored waveform log. External verification regenerates that log from the original graphics. The checks cover explicit conditions, not every prose statement or the validity of the scientific interpretation.
 
 Ten disposable input mutations change group, site, header unit, denominator df, adjusted p labels, digit mean, RT unit, correlation precision, sex count and speech U. Four further mutations replace a ledger verdict with “reproduced”. Each must fail and the restored controls must pass. All numerical replays are offline after setup. Developers can regenerate in place with `bash analysis/run.sh`. The separate maintainer option `--manifest` writes the inventory and runs no tests. A manifest cannot authenticate itself. Check the commit separately.
+
+## Recalculate the spreadsheet
+
+Run `python -B verify.py --office` with LibreOffice's `soffice` on PATH to add workbook recalculation. Combine the flags as `python -B verify.py --full --office --sources "$W"` to include every check. The [spreadsheet verifier](analysis/check_workbook.py) can also run alone with `python3 -BS analysis/check_workbook.py --office`. Keep a writable temporary folder and home directory.
+
+The verifier checks 324 source fields, including deliberately empty cells, and ties 153 Excel results to the Python and R CSVs. The optional run removes all cached formula results from seven temporary copies. It uses a separate profile per copy and compares every recalculated control formula with the workbook, allowing 10⁻⁶ absolute error for numeric results. Six modified copies test latency transposition, the digit-span interaction, a blank amplitude, a zero amplitude, the two covariance assumptions and the equivalence margin. The original remains unchanged. See the [log](verification/workbook.txt) and [authoring notes](workbook/WORKBOOK.md).
+
+The authoring engine and LibreOffice initially disagreed on an exact comparison of a sum of proportions with one. The final formula rounds that sum to ten decimal places before checking the 100% label. The unrounded sum remains visible. This is a display consistency check. The optional test used LibreOfficeDev, with no Microsoft Excel desktop session. The JavaScript authoring package was supplied privately in the build environment. No authoring package is needed to read the workbook, inspect its formulas or run the verifier.
 
 ## Full proofs and optional external source verification
 
@@ -40,7 +48,7 @@ curl -fsSL "$base/41598_2025_24476_MOESM1_ESM.docx" -o "$W/supplement.docx"
 python -B verify.py --full --sources "$W"
 ```
 
-The external checks verify the pinned file bytes, reconcile JATS and Word tables, extract aggregate S1 diagnostics and replay graphical measurements. Poppler's pdfimages must be on PATH. Temporary panel JPEGs are deleted. No source file is tracked. Compare [source](verification/sources.txt), [panel](verification/figures.txt), [visible mark](verification/visible.txt) and [waveform](verification/waveforms.txt) logs. Three additional in-memory source challenges alter precision, a unit and an NH count. They test rejection and restoration against the source-derived fields. A changed archive hash requires a new version review.
+The external checks verify the pinned file bytes, reconcile JATS and Word tables, extract aggregate S1 diagnostics and replay graphical measurements. Poppler's pdfimages must be on PATH. Temporary panel JPEGs are deleted. No source file is tracked. Compare [source](verification/sources.txt), [panel](verification/figures.txt), [visible mark](verification/visible.txt) [waveform](verification/waveforms.txt) and [article-to-registry](verification/registry.txt) logs. The last check verifies ten article fields against the pinned XML. The 18 registry fields were transcribed manually from the indexed record. Live retrieval of the registry returned HTTP 503. See [source limitations](REGISTRATION.md). Three additional in-memory source challenges alter precision, a unit and an NH count. They test rejection and restoration against the source-derived fields. A changed archive hash requires a new version review.
 
 ## Release environment and limitations
 

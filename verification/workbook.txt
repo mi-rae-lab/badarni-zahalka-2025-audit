@@ -1,0 +1,2 @@
+XLSX. 15 tabs, 324 source fields, 1320 formulas and 153 Python/R comparisons passed.
+LibreOffice recalculated all formulas from empty caches. Baseline and six changed copies passed.

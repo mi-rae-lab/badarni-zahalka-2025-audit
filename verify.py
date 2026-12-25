@@ -7,14 +7,15 @@ if not __debug__: raise RuntimeError('Run without -O')
 root=Path(__file__).resolve().parent
 os.chdir(root)
 p=argparse.ArgumentParser()
-p.add_argument('--core',action='store_true',help='standard-library arithmetic and exact ranks only, Python 3.12+')
+p.add_argument('--core',action='store_true',help='standard-library subset, Python 3.12+')
 p.add_argument('--full',action='store_true',help='also build Lean, audit axioms and reject a false theorem')
+p.add_argument('--office',action='store_true',help='recalculate the workbook and six edits with LibreOffice')
 p.add_argument('--sources',type=Path,help='external folder with aws.pdf, aws.xml, supplement.docx')
 p.add_argument('--manifest',action='store_true',help='maintainers only, refresh manifest')
 opts=p.parse_args()
-if opts.core and (opts.full or opts.sources or opts.manifest):
+if opts.core and (opts.office or opts.full or opts.sources or opts.manifest):
     p.error('--core runs alone')
-if opts.manifest and (opts.full or opts.sources):
+if opts.manifest and (opts.office or opts.full or opts.sources):
     p.error('--manifest runs alone')
 os.environ['AUDIT_PYTHON']=sys.executable
 os.environ['OPENBLAS_NUM_THREADS']='1'
@@ -71,6 +72,12 @@ if opts.manifest:
     Path('SHA256SUMS').write_text(digest())
     sys.exit()
 claims=check()
+sheet_check = run([sys.executable,'-B','analysis/check_workbook.py',*(['--office'] if opts.office else [])])
+if opts.office:
+    assert sheet_check == Path('verification/workbook.txt').read_bytes()
+else:
+    assert sheet_check == Path('verification/workbook.txt').read_bytes().splitlines(keepends=True)[0]
+print(sheet_check.decode().strip(),flush=True)
 with tempfile.TemporaryDirectory() as tmp:
     w=Path(tmp)
     shutil.copytree('analysis',w/'analysis')
@@ -99,6 +106,16 @@ with tempfile.TemporaryDirectory() as tmp:
         for f in files:
             assert f.read_bytes()==(Path(folder)/f.name).read_bytes(),f.name
         print(folder,len(files),'regenerated files match byte for byte.')
+    shutil.copyfile('verification/waveforms.txt',w/'verification/waveforms.txt')
+    print(run([sys.executable,'-B','analysis/atlas.py'],cwd=w).decode().strip(),flush=True)
+    plates = list((w/'plates').iterdir())
+    assert len(plates) == 33 and {f.name for f in plates} == set(os.listdir('plates'))
+    for f in plates:
+        assert f.read_bytes()==(root/'plates'/f.name).read_bytes(),f.name
+    print('All 33 chart tables and graphics match byte for byte.')
+    surface=run(['Rscript','analysis/verify_surface.R'],cwd=w)
+    assert surface==Path('verification/surface.txt').read_bytes()
+    print(surface.decode().strip(),flush=True)
     from analysis.decisions import check as decisions
     decisions(claims,w)
     for key in ['Q4','W4','B4','G2']:

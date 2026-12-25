@@ -6,3 +6,6 @@ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c
 Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
 pdfimages version 26.01.0
 git version 2.53.0
+Node v24.24.0
+@oai/artifact-tool 2.8.268 (workbook authoring only)
+LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5

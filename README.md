@@ -2,6 +2,8 @@
 
 **Independent post-publication audit** · [Badarni-Zahalka et al. (2025), Scientific Reports 15, 37563](https://doi.org/10.1038/s41598-025-24476-9) · [72 claims](claims.csv) · [Critical reassessment](SECOND_REVIEW.md) · [Reproduce](REPRODUCIBILITY.md)
 
+[Eight scientific figures · PDF](plates/atlas.pdf) · [Figure data and vector files](PLATES.md) · [Excel workbook](workbook/Independent_Verification.xlsx) · [Calculation guide](workbook/WORKBOOK.md) · [Study registration](REGISTRATION.md)
+
 ## Abstract
 
 **Question.** How well does the published evidence support selectively impaired automatic attention alongside preserved controlled attention after early bilateral implantation?
@@ -34,6 +36,12 @@ A difference between two group effects needs its own test. We found no direct te
 The Pz target 90% Welch interval spans −4.099 to +0.385 µV. Declaring equivalence would require an independently defensible margin. Figure 2c also places the target means near 3 µV, far from Table 2. The table remains a conditional source.
 
 The speech-in-noise and forward-span disadvantages survive the checks. The digit-span group F is about 11.57 under the complete-case model, compared with 23.88 reported for both group and forward span. Pooled speech correlations cannot establish individual prediction. The [within-color checks](VISIBLE.md) show more evidence of a positive trend for target than novelty amplitude.
+
+## How to check the results
+
+Start with [page A](plates/A_latency.pdf) for the sign change and [page B](plates/B_transposition.pdf) for all 12 matching latency entries. In a copy of the workbook, compare Summary D10 and D11, then follow the formulas to Latency and Inputs. The Checks tab compares 153 live calculations with Python and R. To test the role of covariance, change the two correlations in Guide C11 and C12. The [full sensitivity map](plates/E_covariance.pdf) uses 6,561 possible pairs.
+
+The [likely matching registration](REGISTRATION.md) describes the main outcomes. It postdates study completion by 464 days and manuscript receipt by 15 days. The record cannot establish the date of the original analysis plan.
 
 ## Audit trail
 
