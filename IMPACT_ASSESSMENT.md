@@ -12,6 +12,8 @@
 
 Demographic arithmetic and the contradictory interpolation count lower confidence in documentation. Neither directly cancels the observed FCz amplitude difference. The Pz display conflicts and missing direct test bear much more directly on selectivity. No inference about intent follows.
 
+The [likely matching study registration](REGISTRATION.md) explicitly lists both P3 latencies among the primary measures. This makes the Pz discrepancy relevant to the registered outcomes. The registration date cannot establish prior selection. No judgment about the conduct of the study follows from that timing.
+
 ## Citation check on 25 December 2026
 
 [OpenAlex](https://api.openalex.org/works?filter=cites:W4415617334) and [Europe PMC](https://www.ebi.ac.uk/europepmc/webservices/rest/MED/41152397/citations?format=json) each returned one linked item, the **same preprint**. [Crossref](https://api.crossref.org/works/10.1038/s41598-025-24476-9) reported one incoming reference. [OpenCitations](https://api.opencitations.net/index/v2/citations/doi:10.1038/s41598-025-24476-9) returned an empty list. Indexes and record dates differ.

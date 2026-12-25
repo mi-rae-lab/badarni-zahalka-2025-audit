@@ -1,6 +1,6 @@
 # Do P3 responses distinguish automatic and controlled attention in children with cochlear implants?
 
-**Independent post-publication audit** · [Badarni-Zahalka et al. (2025), Scientific Reports 15, 37563](https://doi.org/10.1038/s41598-025-24476-9) · [67 claims](claims.csv) · [Critical reassessment](SECOND_REVIEW.md) · [Reproduce](REPRODUCIBILITY.md)
+**Independent post-publication audit** · [Badarni-Zahalka et al. (2025), Scientific Reports 15, 37563](https://doi.org/10.1038/s41598-025-24476-9) · [72 claims](claims.csv) · [Critical reassessment](SECOND_REVIEW.md) · [Reproduce](REPRODUCIBILITY.md)
 
 ## Abstract
 
@@ -39,6 +39,7 @@ The speech-in-noise and forward-span disadvantages survive the checks. The digit
 
 |Start here|Contents|
 |---|---|
+|[Registry comparison](REGISTRATION.md) · [Field ledger](data/registration.csv)|Timeline, alignment of primary and secondary outcomes, eligibility and data access|
 |[Second review](SECOND_REVIEW.md) · [Waveform check](WAVEFORMS.md) · [Derivation](ALL_OBSERVED.md)|Limitations of the first audit, new tests and conclusions that changed|
 |[Plan](PROTOCOL.md) · [Eight precedents](PRECEDENTS.md) · [Sources](DATA.md)|Prior knowledge, pinned revisions, frozen extractions and adjudication|
 |[ERP](ERP_AUDIT.md) · [Figures](FIGURES.md) · [Scatterplots](VISIBLE.md)|All cells, EEG processing, figure calibration and measurement limits|

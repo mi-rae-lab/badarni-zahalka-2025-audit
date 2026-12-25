@@ -15,6 +15,8 @@ All sources were checked on **25 December 2026**. The work is the 28 October 202
 |[DataCite](https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier:10.1038%2Fs41598-025-24476-9)|No linked item in this query.|5c4277d8ab712cedc767c35bfc99551798930d6f93049c4dd8f4757b0faa2990|
 |[BEARS preprint PDF](https://www.medrxiv.org/content/medrxiv/early/2026/08/06/2026.08.04.26359667.full.pdf)|Citation context verified on lines 116–121 and 530–532.|606a98e8c1007d600b6d9b5296615804982ae49757d962178b93b7ec2f2b3542|
 
+The [registration comparison](REGISTRATION.md) supplements these checks with the [registry PDF](https://www.isrctn.com/pdf/ISRCTN14072313), its structured HTML fields and [Crossref registration metadata](https://api.crossref.org/works/10.1186/ISRCTN14072313). The registry describes a research data request process. The public record was added after the first audit and its linkage is inferred. [Registration fields](data/registration.csv) include 18 manual entries and ten fields from the article. They are separate from the counts below.
+
 Dynamic records may change. [Citation lookup details](IMPACT_ASSESSMENT.md) include one citing preprint. No correction, retraction, updated analysis or substantive formal comment was located in the checked versions, relations or web searches. Page 12's data statement refers to the article and author inquiries. Searches by article title, DOI and author, including GitHub, OSF, Zenodo and Figshare, did not locate open EEG, trial files, paired outcomes, syntax or an analysis repository. The supplement includes individual clinical descriptors but no complete endpoint matrix. We did not contact the authors or journal. Search coverage cannot establish absence.
 
 ## Independence and reconciliation

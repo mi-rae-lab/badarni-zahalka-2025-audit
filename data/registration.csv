@@ -1,0 +1,29 @@
+id,field,value,unit,locator,source
+R01,registry_id,ISRCTN14072313,identifier,PDF 1 heading,https://www.isrctn.com/pdf/ISRCTN14072313
+R02,registry_submission,2025-04-17,date,PDF 1 submission,https://www.isrctn.com/pdf/ISRCTN14072313
+R03,registration,2025-04-17,date,PDF 1 registration,https://www.isrctn.com/pdf/ISRCTN14072313
+R04,registry_last_edit,2025-04-17,date,PDF 1 last edited,https://www.isrctn.com/pdf/ISRCTN14072313
+R05,study_start,2020-05,month,PDF 2 study duration,https://www.isrctn.com/pdf/ISRCTN14072313
+R06,approval_registry,2021-07-06,date,PDF 2-3 ethics approval,https://www.isrctn.com/pdf/ISRCTN14072313
+R07,reference_registry,0881-20-HMO,identifier,PDF 3 ethics approval,https://www.isrctn.com/pdf/ISRCTN14072313
+R08,first_enrolment,2022-08-10,date,PDF 5 first enrolment,https://www.isrctn.com/pdf/ISRCTN14072313
+R09,last_enrolment,2024-01-09,date,PDF 5 final enrolment,https://www.isrctn.com/pdf/ISRCTN14072313
+R10,completion,2024-01-09,date,PDF 3 completion,https://www.isrctn.com/pdf/ISRCTN14072313
+R11,ci_registry,25,children,PDF 3 interventions,https://www.isrctn.com/pdf/ISRCTN14072313
+R12,nh_registry,28,children,PDF 3 interventions,https://www.isrctn.com/pdf/ISRCTN14072313
+R13,target_at_registration,53,children,HTML eligibility target,https://www.isrctn.com/ISRCTN14072313
+R14,enrolled,53,children,PDF 4 final enrolment,https://www.isrctn.com/pdf/ISRCTN14072313
+R15,ci_min_experience,4,years,PDF 4 CI inclusion,https://www.isrctn.com/pdf/ISRCTN14072313
+R16,ci_inclusion_upper_age,14,years,PDF 4 CI inclusion,https://www.isrctn.com/pdf/ISRCTN14072313
+R17,eligibility_upper_age,13,years,PDF 4 upper age limit,https://www.isrctn.com/pdf/ISRCTN14072313
+R18,ipd_window,5,years from publication,PDF 6 data access,https://www.isrctn.com/pdf/ISRCTN14072313
+P01,reference_paper,HMO-0881-20,identifier,Article 9 and 14 Par53 and Par74,https://doi.org/10.1038/s41598-025-24476-9
+P02,approval_paper,2021-02-08,date,Article 14 Par74,https://doi.org/10.1038/s41598-025-24476-9
+P03,recruited,56,children,Article 9 Par48,https://doi.org/10.1038/s41598-025-24476-9
+P04,included,53,children,Article 9 Par49,https://doi.org/10.1038/s41598-025-24476-9
+P05,ci_paper,25,children,Article 9 Par51,https://doi.org/10.1038/s41598-025-24476-9
+P06,nh_paper,28,children,Article 7 Table 3 NH target,https://doi.org/10.1038/s41598-025-24476-9
+P07,age_max,13.26,years,Article 9 Par49,https://doi.org/10.1038/s41598-025-24476-9
+P08,received,2025-04-02,date,Article 12 and JATS history,https://doi.org/10.1038/s41598-025-24476-9
+P09,accepted,2025-10-14,date,Article 12 and JATS history,https://doi.org/10.1038/s41598-025-24476-9
+P10,publication,2025-10-28,date,Article metadata JATS epub,https://doi.org/10.1038/s41598-025-24476-9

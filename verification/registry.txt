@@ -1,0 +1,5 @@
+Registry: 18 manually transcribed fields. No automatic check against registry files.
+Article: 10 fields verified against pinned XML.
+Registration follows study completion by 464 days and article receipt by 15 days.
+Matching group counts and ethics reference tokens. Approval dates differ and precede first enrolment.
+Three ledger mutations rejected. Chronology does not date the original analysis plan.

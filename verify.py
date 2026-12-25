@@ -55,7 +55,7 @@ def check():
         reader=csv.DictReader(stream)
         assert reader.fieldnames=='id locator claim reported check assumption verdict alternative impact_and_needed_evidence evidence'.split()
         rows=list(reader)
-    ids={g+str(i) for g,n in zip('QDEAGWLBC',[6,11,9,11,2,4,9,7,8]) for i in range(1,n+1)}
+    ids={g+str(i) for g,n in zip('QDEAGWLBCR',[6,11,9,11,2,4,9,7,8,5]) for i in range(1,n+1)}
     assert len(rows)==len(ids) and {r['id'] for r in rows}==ids
     grades={'reproduced','reference calculation','compatible model','internal conflict',
             'conditional mismatch','conditional bound','graphical evidence','unresolved',
@@ -76,6 +76,7 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.copytree('analysis',w/'analysis')
     shutil.copytree('data',w/'data')
     os.environ['MPLCONFIGDIR']=str(w/'mpl')
+    print(run([sys.executable,'-B','analysis/registry.py'],cwd=w).decode().strip(),flush=True)
     if opts.core:
         (w/'results').mkdir()
         for name in ['bounds','compact','friedman','rankcheck','rankmoments']:
@@ -126,7 +127,8 @@ with tempfile.TemporaryDirectory() as tmp:
     print('Ten data mutations rejected. Restored control passed.')
     if opts.sources:
         for script,args,log in [('sources',['aws.xml','supplement.docx'],'sources'),('figcheck',['aws.pdf'],'figures'),('visible',['aws.pdf'],'visible'),
-                                ('waveforms',['aws.pdf','supplement.docx'],'waveforms')]:
+                                ('waveforms',['aws.pdf','supplement.docx'],'waveforms'),
+                                ('registry',['aws.xml'],'registry')]:
             out=run([sys.executable,'-B','analysis/'+script+'.py',*[opts.sources/a for a in args]])
             assert out==Path('verification/'+log+'.txt').read_bytes(),script
             print('External evidence log reproduced:',log,flush=True)

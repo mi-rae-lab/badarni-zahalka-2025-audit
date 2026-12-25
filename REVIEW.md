@@ -10,6 +10,8 @@ Age and sex matching is described without strata, pair identifiers or a paired a
 
 Methods pp. 11–12 describe SPSS 29, quartile fences at 1.5 IQR, approximately 1% flagged values, less than 1% missing, Shapiro–Wilk and Q–Q checks, log10 and Yeo–Johnson attempts. The fate of each flagged value, transformation retained and deletion scope are unknown. Age is designated non-normal yet analyzed by t. All latency comparisons use ranks although only standard latencies were flagged. These choices affect reconstruction. They are insufficient grounds alone to reject a test.
 
+The [registration comparison](REGISTRATION.md) identifies a likely matching record. It lists the two primary components and both amplitude and latency, and it anticipates a novelty delay. The reported FCz novel latency result does not establish that prediction. The date of registration falls after study completion and article receipt, leaving the timing of the exact analysis choices unresolved.
+
 ## The comparison that matters
 
 Write Δ for CI minus NH. For either outcome compare D = Δ(FCz, novel) − Δ(Pz, target). In the [printed table scenario](results/contrast.csv) D is −2.293 µV or −27.40 ms. The latency prose gives +25.66 ms. No directly reported test of D was located. A group by stimulus interaction at one site compares stimulus contrasts **within that site**. The contrast D changes sites too. An omnibus three-way test would involve differences of stimulus contrasts across sites. Neither a site-wise significance pattern nor a generic three-way p value specifies D. See [Gelman and Stern](https://doi.org/10.1198/000313006X152649).
