@@ -49,13 +49,18 @@ def check(rows, base):
           and m['PTextT.lat']['CI_minus_NH']=='-15.93')
     for key,q in [('B4','digit_group'),('D7','sex_chi'),('D2','age_total')]:
         rec=[x for x in data('enclosures') if x['quantity']==q]
-        claim(key,conditional,'results/enclosures.csv',
+        source='results/categorical.csv' if key=='D7' else 'results/enclosures.csv'
+        claim(key,conditional,source,
               {r['rule'] for r in rec}=={'nearest','truncate'} and all(
                r['status']=='excluded' and F(r['upper'])<F(r['compared_with']) for r in rec))
+    sex=next(r for r in data('categorical') if r['id']=='sex')
+    assert F(sex['Pearson_chisq'])<F('.00047') and F(sex['Pearson_p'])>F('.982')
     a=data('all_observed')
     claim('W4',bounds,'results/all_observed.csv',len(a)==6 and a[0]['case']=='printed'
           and F(a[0]['rational_p_ceiling'])==F('.04846965') and number(a[0],'envelope95_high',-1)
           and all(F(r['p_ceiling'])>F('.05') and number(r,'envelope95_high',1) for r in a[1:]))
+    u=sorted([max(F(r['rational_p_ceiling']) for r in f),F(a[0]['rational_p_ceiling'])])
+    assert 2*u[0]<F('.05')<2*u[1] and max(2*u[0],u[1])<F('.05')
     c=next(x for x in data('associations') if x['id']=='r553')
     claim('C3',conditional,'results/associations.csv',F(c['text_FDR'])<F(c['text_p'])<F(c['caption_FDR']))
     fr=[x for x in data('friedman') if x['rule']=='nearest' and (x['group'],x['site'])!=('CI','FCz')]

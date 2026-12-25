@@ -29,7 +29,7 @@ The first question on p. 2 concerns **novel relative to standard**. The [paired 
 
 A difference between two group effects needs its own test. We found no direct test of the FCz novel gap minus the Pz target gap. The estimated contrast is −2.293 µV. The same marginal summaries allow p = .223 at within-group correlation zero or p = .0093 at .8. The [review](REVIEW.md) shows the sensitivity curve. Subtracting a separate standard peak at each site also leaves the comparison sensitive to covariance.
 
-**Difference waves give conditional support.** The [all-observation analysis](ALL_OBSERVED.md) gives a two-sided p upper bound of .04847 under the printed counts, normality and outcome-independent missingness. This is an exploratory calculation. The guarantee disappears with [alternative counts that fit the published test](COUNTERREVIEW.md) or adjustment for a second comparison. The [group colors in the supplement](WAVEFORMS.md) also merit verification.
+**Difference waves give conditional support.** The [all-observation analysis](ALL_OBSERVED.md) gives a two-sided p upper bound of .04847 under the printed counts, normality and outcome-independent missingness. This is an exploratory calculation. The guarantee disappears with [alternative counts that fit the published test](COUNTERREVIEW.md) or a Bonferroni correction for two comparisons. [Other correction rules](SECOND_REVIEW.md) can give a different answer. The [group colors in the supplement](WAVEFORMS.md) also merit verification.
 
 The Pz target 90% Welch interval spans −4.099 to +0.385 µV. Declaring equivalence would require an independently defensible margin. Figure 2c also places the target means near 3 µV, far from Table 2. The table remains a conditional source.
 
@@ -43,7 +43,7 @@ The speech-in-noise and forward-span disadvantages survive the checks. The digit
 |[Plan](PROTOCOL.md) · [Eight precedents](PRECEDENTS.md) · [Sources](DATA.md)|Prior knowledge, pinned revisions, frozen extractions and adjudication|
 |[ERP](ERP_AUDIT.md) · [Figures](FIGURES.md) · [Scatterplots](VISIBLE.md)|All cells, EEG processing, figure calibration and measurement limits|
 |[Statistics](STATISTICAL_NOTES.md) · [Counterreview](COUNTERREVIEW.md) · [Impact](IMPACT_ASSESSMENT.md)|Test reconstruction, competing explanations and subsequent citation|
-|[Proofs](PROOF_STATUS.md) · [Verification](REPRODUCIBILITY.md) · [Original clean run](verification/clean.txt) · [Release](RELEASE.md)|Formal scope, replay commands, checksums and AI contributions|
+|[Proofs](PROOF_STATUS.md) · [Verification](REPRODUCIBILITY.md) · [Clean run](verification/review-clean.txt) · [Release](RELEASE.md)|Formal scope, replay commands, checksums and AI contributions|
 |[Inputs](data) · [Code](analysis) · [Results](results) · [Logs](verification) · [References](references.bib)|Aggregate evidence and reproducible computations|
 
 This AI-assisted audit has no independent human peer-review claim. It evaluates public reporting. No original EEG or complete paired study dataset was available. No inference about intent is made.

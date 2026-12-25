@@ -33,7 +33,7 @@ The estimates use overlapping data. They do not count as independent replication
 
 ### What can be learned without the paired covariance?
 
-Assume the printed summaries describe the same paired children within each site and group, that children are independent, and that individual differences within each group are normally distributed with positive variance. Differences in population variance between groups are allowed. The raw scores can have any within-group correlation consistent with their SDs. This analysis uses untransformed observations. If the table describes all children while a model uses a different subset, the table alone does not provide that subset's moments.
+Assume the printed summaries describe the same paired children within each site and group, that children are independent, and that the paired differences are identically normally distributed within each group with positive variance. Differences in population variance between groups are allowed. The raw scores can have any within-group correlation consistent with their SDs. This analysis uses untransformed observations. If the table describes all children while a model uses a different subset, the table alone does not provide that subset's moments.
 
 At FCz, the CI means give 6.40 − 2.61 = 3.79 and NH gives 10.55 − 2.02 = 8.53 µV. Allow ±.01 µV independently on every mean and sample SD, covering both rounding policies. By the covariance inequality, the sample SD of a difference is at most the sum of the two sample SDs. Hence
 
@@ -52,7 +52,9 @@ For a concrete demonstration, assume 25/28 complete pairs across sites and use j
 
 With r = .5, moving θ from 0 to .5 to .8 gives **p = .1449, .0426 and .00221** for exactly the same −2.423 µV estimate. See [all nine scenarios](results/four_peaks.csv). These examples hold the within-site correlations fixed and use nonnegative correlations throughout. They illustrate what the margins leave unknown. They do not fit the full ANOVA, missingness or peak timing.
 
-The [all-observation comparison](ALL_OBSERVED.md) instead uses the two difference-wave summaries. With the supplement's counts it yields a two-sided upper bound of .04847 even without a correlation sign restriction. At a Pz split that fits the reported test and least overlap, the bound rises to .05221. A bound above .05 leaves the decision open. Multiplying the printed-count bound by two also loses the .05 guarantee. The [common-case calculation](COUNTERREVIEW.md) changes the observations contributing to one mean. Its sensitivity to the omitted value is consistent with this result. All of these comparisons confound site, stimulus and task demands.
+The [all-observation comparison](ALL_OBSERVED.md) instead uses the two difference-wave summaries. With the supplement's counts it yields a two-sided upper bound of .04847 even without a correlation sign restriction. At a Pz split that fits the reported test and least overlap, the bound rises to .05221. A bound above .05 leaves the decision open. The [common-case calculation](COUNTERREVIEW.md) changes the observations contributing to one mean. Its sensitivity to the omitted value is consistent with this result. All comparisons across sites change both stimulus and task demands as well as electrode.
+
+**Does multiplicity necessarily remove the result?** No. In a hypothetical family limited to the paired FCz contrast and the all-observation wave comparison at printed counts, Bonferroni gives upper bounds .03585160 and .09693930. Holm instead tests the smaller probability against .025 and then the larger against .05. The smaller is bounded by .01792580 and both are bounded by .04846965. Both would therefore pass Holm under the combined model assumptions. We chose this illustrative family and procedure after seeing the results. The example shows why the procedure and the family must both be named.
 
 ### Equivalence still needs an external criterion
 
@@ -60,7 +62,7 @@ For a two-sided symmetric equivalence region, the infimum of the necessary half-
 
 ## What can the latency ranks tell us?
 
-Page 12 mentions within-group Friedman tests. Table 3 gives ranks without enough information to identify the actual software output. Assume three within-child midranks in ascending latency, complete at the nominal n, and independent exchangeable stimulus labels within each child under the null. This permutation null is stronger than equality of means. The hypotheses concern variation among stimuli within each group. Between-group U tests and the published effect sizes require their own assessment.
+Page 12 mentions within-group Friedman tests. Table 3 gives ranks without enough information to identify the actual software output. Assume three within-child midranks in ascending latency, complete at the nominal n, and exchangeable stimulus labels within each child under the null. Permutations are independent across children. This permutation null is stronger than equality of means. The hypotheses concern variation among stimuli within each group. Between-group U tests and the published effect sizes require their own assessment.
 
 |Site and group|Rank sums for novel, target, standard|Feasible tie-count combinations|Range of tie-corrected Q|Largest conditional p, rounded up|
 |---|---|---:|---:|---:|

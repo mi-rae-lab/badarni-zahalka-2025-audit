@@ -40,7 +40,7 @@ curl -fsSL "$base/41598_2025_24476_MOESM1_ESM.docx" -o "$W/supplement.docx"
 python -B verify.py --full --sources "$W"
 ```
 
-The external checks verify the pinned file bytes, reconcile JATS and Word tables, extract aggregate S1 diagnostics and replay graphical measurements. Poppler's pdfimages must be on PATH. Temporary panel JPEGs are deleted. No source file is tracked. Compare [source](verification/sources.txt), [panel](verification/figures.txt) [visible mark](verification/visible.txt) and [waveform](verification/waveforms.txt) logs. Three additional in-memory source challenges alter precision, a unit and an NH count. They test rejection and restoration against the source-derived fields. A changed archive hash requires a new version review.
+The external checks verify the pinned file bytes, reconcile JATS and Word tables, extract aggregate S1 diagnostics and replay graphical measurements. Poppler's pdfimages must be on PATH. Temporary panel JPEGs are deleted. No source file is tracked. Compare [source](verification/sources.txt), [panel](verification/figures.txt), [visible mark](verification/visible.txt) and [waveform](verification/waveforms.txt) logs. Three additional in-memory source challenges alter precision, a unit and an NH count. They test rejection and restoration against the source-derived fields. A changed archive hash requires a new version review.
 
 ## Release environment and limitations
 
@@ -54,4 +54,4 @@ The [first R script](analysis/check.R) transcribes the sources directly. Python 
 
 ## Recorded clean run
 
-The [original transcript](verification/clean.txt) covers the 1.0 series. Each transcript ends with the verified Git revision. It comes from a new clone with independent Git objects, no previous project build and separate Python and R installations as described above. The command was `python -B verify.py --full --sources "$W"`, followed by `git fsck --full`, a clean-tree check and `git rev-parse HEAD`. The transcript precedes its own inclusion. The final archive checksums identify the distribution revision separately.
+The [second review transcript](verification/review-clean.txt) covers the numerical revision at [2dc9ec6](https://github.com/mi-rae-lab/badarni-zahalka-2025-audit/commit/2dc9ec66e4787e7ad709e576718f753976c2aae1). The next revision clarifies the multiplicity example, strengthens the corresponding decision checks, aligns the Lean package version and records that run. The [original transcript](verification/clean.txt) covers the 1.0 series. Each transcript ends with the verified Git revision. It comes from a new clone with independent Git objects, no previous project build and separate Python and R installations as described above. The command was `python -B verify.py --full --sources "$W"`, followed by `git fsck --full`, a clean-tree check and `git rev-parse HEAD`. The transcript precedes its own inclusion. The final archive checksums identify the distribution revision separately.

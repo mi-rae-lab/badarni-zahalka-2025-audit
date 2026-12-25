@@ -1,0 +1,24 @@
+Inventory, frozen readings, links and 67 claims passed.
+233 reference values written to results/r.csv
+122 additional R checks and three alternative site models passed.
+233 Python/R quantities agree. Maximum absolute error 2.13e-14
+Exact rational display checks and synthetic integer certificate passed.
+RT pooled d and NH integer ocular-count exclusions passed for both policies.
+Rational recurrence checked the two within-site contrasts and printed wave counts.
+Additional Python/R keys 122 maximum absolute discrepancy 4.96e-11
+Conditional rank enumeration and all tie configurations through five blocks checked.
+Directed generating functions verified all Friedman rows, counts, exact tails and witnesses.
+Both synthetic rank examples also admit the four Table 2 marginal moments.
+results 25 regenerated files match byte for byte.
+figures 2 regenerated files match byte for byte.
+verification 4 regenerated files match byte for byte.
+Selected quantitative premises passed. Four incorrect verdict changes rejected.
+Ten data mutations rejected. Restored control passed.
+External evidence log reproduced: sources
+External evidence log reproduced: figures
+External evidence log reproduced: visible
+External evidence log reproduced: waveforms
+Lean built. All 17 axiom reports match. Negative control rejected.
+Inventory, frozen readings, links and 67 claims passed.
+All requested checks passed.
+2dc9ec66e4787e7ad709e576718f753976c2aae1
